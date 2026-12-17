@@ -1,0 +1,88 @@
+---
+/* 8 Telegram-канал (70:108). Фон — заглушка из того же исходника, что и первый экран */
+import Button from './Button.astro';
+import telegramBg from '../../assets/grantrunners/telegram-bg.webp';
+---
+
+<section class="banner-wrap">
+  <div class="banner" id="telegram">
+    <div class="bg" aria-hidden="true">
+      <img src={telegramBg.src} alt="" width="2624" height="1473" loading="lazy" />
+    </div>
+    <div class="head">
+      <div class="left">
+        <h2>Мы в Telegram: «Бегущий по грантам»</h2>
+        <p class="sub">Обзор и аналитика грантов и субсидий для стартапов и креативных индустрий</p>
+      </div>
+      <!-- Заглушка: ссылка на канал не подтверждена -->
+      <Button variant="primary" href="#">Подписаться</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .banner-wrap {
+    padding: 0 var(--gr-gutter);
+  }
+
+  .banner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 96px 64px;
+    border: 1px solid var(--gr-line);
+    border-radius: var(--gr-radius-md);
+    overflow: hidden;
+    /* подложка: белый 3%, картинка в режиме lighten, затемнение 20% */
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .bg img {
+    position: absolute;
+    width: 100%;
+    height: 196.94%;
+    left: -9.03%;
+    top: -25.24%;
+    max-width: none;
+    mix-blend-mode: lighten;
+  }
+
+  .bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .head {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 23px;
+  }
+
+  .left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  h2 {
+    font: 600 clamp(36px, 3.89vw, 56px) / 1.0714 var(--gr-font);
+    letter-spacing: -0.02em;
+  }
+
+  .sub {
+    font: 400 20px/30px var(--gr-font);
+    letter-spacing: -0.1px;
+    color: var(--gr-text-2);
+  }
+</style>

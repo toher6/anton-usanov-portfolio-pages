@@ -1,0 +1,68 @@
+---
+/* 0 Шапка (55:173). Ссылка Telegram и логотип: заглушки, см. комментарии */
+import Button from './Button.astro';
+import Arrow from './Arrow.astro';
+import wordmark from '../../assets/grantrunners/wordmark.svg';
+---
+
+<header class="header">
+  <a href="#top" class="brand" aria-label="Грантраннерс">
+    <img src={wordmark.src} alt="Грантраннерс" width="180" height="20" />
+  </a>
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="#about" class="link">О нас</a>
+    <a href="#services" class="link">Услуги</a>
+    <!-- Заглушка: ссылка на канал не подтверждена -->
+    <a href="#" class="link tg">Telegram <Arrow size={13} /></a>
+    <Button variant="secondary" href="#request">Обсудить проект</Button>
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 85px;
+    padding: 16px var(--gr-gutter);
+    background: var(--gr-bg);
+    border-bottom: 1px solid var(--gr-line);
+  }
+
+  .brand {
+    display: block;
+    width: 180px;
+    height: 20px;
+  }
+
+  .brand img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .link {
+    font: 600 16px/20px var(--gr-font);
+    letter-spacing: -0.032px;
+    transition: color 0.2s ease;
+  }
+
+  .link:hover {
+    color: var(--gr-accent);
+  }
+
+  .tg {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+</style>

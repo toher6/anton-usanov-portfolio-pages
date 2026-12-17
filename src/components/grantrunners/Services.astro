@@ -1,0 +1,393 @@
+---
+/*
+  3 Услуги (72:91 — вкладка 1, 91:115, 91:186, 91:271 — вкладки 2–4).
+  Тексты — из узлов Figma на 2026-12-16. В handoff помечены к правке в макете
+  (шаг «Zoom», перечень документов, «маркетиноговую», пометка «by 4/3 Agency»):
+  когда visual обновит узлы, правятся здесь, в одном месте.
+*/
+import SectionLabel from './SectionLabel.astro';
+import Button from './Button.astro';
+import Arrow from './Arrow.astro';
+import contentBg from '../../assets/grantrunners/services-bg.webp';
+
+interface Tab {
+  id: string;
+  label: string;
+  title: string; // допускает <br>, текст статичный
+  text: string;
+  link?: string; // вторичная кнопка
+  tags?: string[];
+  steps: string[];
+  note?: string;
+}
+
+const tabs: Tab[] = [
+  {
+    id: 'grants',
+    label: 'Гранты и конкурсы',
+    title: 'Гранты и конкурсы',
+    text: 'Найдём подходящий конкурс, упакуем проект и подготовим заявку. Стоимость называем после знакомства с проектом: для каждого она своя.',
+    tags: [
+      'Фонд кино',
+      'ПФКИ',
+      'ИРИ',
+      'Минкультуры',
+      'ФПГ',
+      'ФПРК',
+      'Кинопрайм',
+      'РГО',
+      'Фонд природы',
+      'Региональные конкурсы кино',
+    ],
+    steps: [
+      'Вы пишете нам о проекте, а мы называем стоимость.',
+      'Встречаемся в Zoom и вместе разбираем ваш проект.',
+      'Подписываем договор, вы вносите предоплату.',
+      'Заводим рабочий чат и вместе собираем сценарные, учредительные и налоговые документы.',
+      'Готовим проект и согласовываем его с вами.',
+      'Вы утверждаете заявку, а мы загружаем её в личный кабинет заявителя и подаём.',
+    ],
+    note: 'Если захотите, после получения гранта поможем с отчётностью по субсидии<br />и юридическим сопровождением.',
+  },
+  {
+    id: 'ai',
+    label: 'ИИ-консультации',
+    title: 'Консультируем<br />по работе с ИИ',
+    text: 'Оформим условия об использовании нейросетей<br />в договорах с заказчиками и исполнителями, проанализируем лицензионные соглашения используемых в вашей работе ИИ-сервисов, расскажем о правилах использования нейросетей при подаче проекта на гранты и субсидии.',
+    steps: [
+      'Опишите ваш запрос в заявке.',
+      'Проанализируем ваш пайплайн и оценим стоимость.',
+      'Подготовим подробную письменную консультацию по правовым и грантовым нюансам использования ИИ-сервисов.',
+    ],
+    note: 'Стоимость услуг определяется после изучения запроса.',
+  },
+  {
+    id: 'legal',
+    label: 'Юридическое сопровождение',
+    title: 'Юридическое сопровождение',
+    text: 'Поддержим проект юридически: от договоров со всеми участниками до претензий, исков и судов.',
+    link: '4/3agency.ru',
+    steps: [
+      'Разрабатываем договоры любой сложности.',
+      'Сопровождаем проекты и оформляем договоры со всеми участниками.',
+      'Регистрируем товарные знаки.',
+      'Сопровождаем процесс получения удостоверения национального фильма',
+      'Содействуем в урегулировании споров: переговоры, подготовка досудебных претензий и исковых заявлений, судебное представительство',
+      'Проконсультируем по юридическим вопросам.',
+    ],
+    note: 'Стоимость считаем индивидуально под вашу задачу.',
+  },
+  {
+    id: 'creative',
+    label: 'Креативные индустрии',
+    title: 'Креативные индустрии',
+    text: 'Грантовое продюсирование и наставничество: поможем подготовить проект к будущей подаче, от команды до переговоров с партнёрами.',
+    tags: ['Выставки', 'Образование', 'Экспедиции', 'Шоу и зрелищные мероприятия'],
+    steps: [
+      'Организуем подбор профильных специалистов.',
+      'Совместно продумаем и упакуем концепцию проекта.',
+      'Разработаем маркетиноговую стратегию проекта.',
+      'Поддержим на переговорах с государственными и частными структурами.',
+    ],
+  },
+];
+---
+
+<section class="services" id="services">
+  <SectionLabel>Услуги</SectionLabel>
+  <div class="card" data-tabs>
+    <div class="tabs" role="tablist" aria-label="Услуги">
+      {
+        tabs.map((t, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            id={`tab-${t.id}`}
+            aria-controls={`panel-${t.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {t.label}
+          </button>
+        ))
+      }
+    </div>
+    <div class="content">
+      <img class="bg" src={contentBg.src} alt="" width="2624" height="1473" loading="lazy" />
+      {
+        tabs.map((t, i) => (
+          <div
+            role="tabpanel"
+            class="panel"
+            id={`panel-${t.id}`}
+            aria-labelledby={`tab-${t.id}`}
+            data-active={i === 0 ? 'true' : 'false'}
+            inert={i !== 0}
+          >
+            <div class="left">
+              <h2 set:html={t.title} />
+              <p class="text" set:html={t.text} />
+              <div class="buttons">
+                <Button variant="primary" href="#request">
+                  Оставить заявку
+                </Button>
+                {t.link && (
+                  // Заглушка: домен 4/3 Agency не подтверждён, ссылку не публикуем
+                  <Button variant="secondary" href="#">
+                    {t.link} <Arrow size={13} />
+                  </Button>
+                )}
+              </div>
+              {
+                t.tags && (
+                  <ul class="tags">
+                    {t.tags.map((tag) => (
+                      <li class="tag">{tag}</li>
+                    ))}
+                  </ul>
+                )
+              }
+            </div>
+            <div class="steps">
+              <ol class="rows">
+                {
+                  t.steps.map((s, n) => (
+                    <li class="row">
+                      <span class="num">{n + 1}</span>
+                      <span class="step">{s}</span>
+                    </li>
+                  ))
+                }
+              </ol>
+              {t.note && <p class="note" set:html={t.note} />}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  /* Переключение вкладок: клик и стрелки/Home/End по роли tablist */
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+    function select(index: number, focus = false) {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].dataset.active = String(on);
+        panels[i].inert = !on;
+      });
+      if (focus) tabs[index].focus();
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        const keys: Record<string, number> = {
+          ArrowRight: i === last ? 0 : i + 1,
+          ArrowLeft: i === 0 ? last : i - 1,
+          Home: 0,
+          End: last,
+        };
+        if (e.key in keys) {
+          e.preventDefault();
+          select(keys[e.key], true);
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .services {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
+    padding: 96px var(--gr-gutter);
+    border-top: 1px solid var(--gr-line);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 12px;
+  }
+
+  .tab {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 80px;
+    padding: 24px 4px; /* в макете 24; уже, чтобы «Юридическое сопровождение» (301 px) помещалось в одну строку при шрифте Fontsource */
+    border: 1px solid var(--gr-line);
+    border-radius: var(--gr-radius-md);
+    background: transparent;
+    color: var(--gr-text);
+    font: 500 clamp(16px, 1.39vw, 20px) / 1.5 var(--gr-font);
+    letter-spacing: -0.005em;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .tab:hover {
+    border-color: var(--gr-accent-35);
+  }
+
+  .tab[aria-selected='true'] {
+    background: var(--gr-accent-35);
+    border-color: var(--gr-accent);
+  }
+
+  .content {
+    position: relative;
+    display: grid;
+    border: 1px solid var(--gr-line);
+    border-radius: var(--gr-radius-md);
+    overflow: hidden;
+    /* высота = самая высокая вкладка, чтобы страница не прыгала при переключении */
+    min-height: 680px;
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  /* Все вкладки лежат в одной ячейке сетки; неактивные скрыты */
+  .panel {
+    grid-area: 1 / 1;
+    position: relative;
+    display: flex;
+    gap: 64px;
+    align-items: flex-start;
+    padding: 64px 48px;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.15s ease,
+      visibility 0s linear 0.15s;
+  }
+
+  .panel[data-active='true'] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.25s ease 0.12s;
+  }
+
+  .left {
+    flex: none;
+    width: min(536px, 45%);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  h2 {
+    font: 600 clamp(36px, 3.89vw, 56px) / 1.0714 var(--gr-font);
+    letter-spacing: -0.02em;
+  }
+
+  .text {
+    font: 400 20px/30px var(--gr-font);
+    letter-spacing: -0.1px;
+    color: var(--gr-text-2);
+  }
+
+  .buttons {
+    display: flex;
+    gap: 16px;
+    padding-top: 16px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 58px;
+  }
+
+  .tag {
+    padding: 8px 12px;
+    border-radius: var(--gr-radius-full);
+    background: var(--gr-surface-2);
+    font: 400 20px/30px var(--gr-font);
+    letter-spacing: -0.1px;
+    color: var(--gr-text-2);
+    white-space: nowrap;
+  }
+
+  .steps {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 8px;
+    border-bottom: 1px solid var(--gr-line);
+  }
+
+  .num {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gr-accent-2);
+    border-radius: var(--gr-radius-full);
+    font: 400 20px/30px var(--gr-font);
+    letter-spacing: -0.1px;
+    color: var(--gr-accent-2);
+  }
+
+  .step {
+    flex: 1 1 0;
+    min-width: 0;
+    font: 400 20px/30px var(--gr-font);
+    letter-spacing: -0.1px;
+  }
+
+  .note {
+    font: 400 14px/20px var(--gr-font);
+    color: var(--gr-text-3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel,
+    .panel[data-active='true'],
+    .tab {
+      transition: none;
+    }
+  }
+</style>

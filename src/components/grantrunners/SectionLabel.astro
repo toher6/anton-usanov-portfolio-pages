@@ -1,0 +1,25 @@
+---
+/* Section Label (49:10): квадрат-маркер и подпись строчными */
+---
+
+<div class="label"><span class="marker"></span><span class="text"><slot /></span></div>
+
+<style>
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .marker {
+    width: 10px;
+    height: 10px;
+    background: var(--gr-accent);
+  }
+
+  .text {
+    font: 500 14px/20px var(--gr-font);
+    color: var(--gr-accent);
+    text-transform: lowercase;
+  }
+</style>

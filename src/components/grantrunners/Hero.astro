@@ -1,0 +1,87 @@
+---
+/* Первый экран (55:623). Фон — статичная картинка, анимация позже */
+import Button from './Button.astro';
+import Arrow from './Arrow.astro';
+import heroBg from '../../assets/grantrunners/hero-bg.webp';
+---
+
+<section class="hero" id="top">
+  <div class="bg" aria-hidden="true">
+    <img src={heroBg.src} alt="" width="2736" height="1536" fetchpriority="high" />
+  </div>
+  <div class="content">
+    <div class="text">
+      <h1>Подготовим ваш проект<br />к подаче на грант</h1>
+      <p class="sub">Найдём подходящий конкурс, упакуем проект и подадим заявку вместе с вами.</p>
+    </div>
+    <div class="buttons">
+      <Button variant="primary" href="#services">Наши услуги</Button>
+      <!-- Заглушка: ссылка на канал не подтверждена -->
+      <Button variant="secondary" href="#">Telegram-канал <Arrow size={13} /></Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: 1024px;
+    padding: 516px var(--gr-gutter) 0;
+    overflow: hidden;
+  }
+
+  /* Прямоугольник фона из макета: 1440×1104, со сдвигом вверх под шапку */
+  .bg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -80px;
+    height: 1104px;
+  }
+
+  .bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(8, 11, 16, 0) 60%, var(--gr-bg));
+  }
+
+  .content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 44px;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  h1 {
+    font: 500 clamp(72px, 7.8vw, 112.419px) / 1.0556 var(--gr-font);
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+
+  .sub {
+    font: 400 20px/30px var(--gr-font);
+    letter-spacing: -0.1px;
+    color: var(--gr-text-2);
+  }
+
+  .buttons {
+    display: flex;
+    gap: 16px;
+  }
+</style>

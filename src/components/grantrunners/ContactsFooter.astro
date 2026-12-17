@@ -1,0 +1,158 @@
+---
+/*
+  9 Контакты и подвал (70:131).
+  Контакты и реквизиты — вымышленные заглушки из макета, это публичный
+  репозиторий; реальные данные от заказчика не получены. Не делаем mailto/t.me
+  ссылок, чтобы никого не отправлять по ненастоящим адресам.
+*/
+import Arrow from './Arrow.astro';
+
+const contacts = [
+  { label: 'TELEGRAM', value: '@grantrunners' },
+  { label: 'ПОЧТА', value: 'hello@grantrunners.ru' },
+  { label: 'КАНАЛ', value: 't.me/grantrunner', arrow: true },
+];
+---
+
+<footer class="tail" id="contacts">
+  <div class="contacts">
+    <p class="big">Остались вопросы?</p>
+    <ul class="rows">
+      {
+        contacts.map((c) => (
+          <li class="row">
+            <span class="mono">{c.label}</span>
+            <span class="value">
+              {c.value}
+              {c.arrow && <Arrow size={22} />}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="footer">
+    <div class="brand">
+      <!-- В макете подвала текстовый wordmark; в handoff помечен к замене на «Грантраннерс» -->
+      <p class="wordmark">grantrunners</p>
+      <p class="tagline">Гранты — это не лотерея, это система. Мы знаем, как в ней работать</p>
+    </div>
+    <div class="col">
+      <p class="mono">КОНТАКТЫ</p>
+      <div class="list">
+        <p>@grantrunners</p>
+        <p>hello@grantrunners.ru</p>
+        <p>t.me/grantrunner</p>
+      </div>
+    </div>
+    <div class="col">
+      <p class="mono">ПАРТНЁР</p>
+      <p class="item">Юридическое агентство 4/3</p>
+      <!-- Заглушка: политика конфиденциальности не получена -->
+      <a href="#" class="item link">Политика конфиденциальности</a>
+    </div>
+  </div>
+  <!-- Заглушка: вымышленные реквизиты -->
+  <p class="requisites">ИП Иванов Иван Иванович · ИНН 123456789012 · ОГРНИП 123456789012345</p>
+</footer>
+
+<style>
+  .tail {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    padding: 96px var(--gr-gutter);
+  }
+
+  .contacts {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .big {
+    flex: none;
+    width: min(700px, 50%);
+    font: 500 clamp(72px, 7.8vw, 112.419px) / 1.0556 var(--gr-font);
+    letter-spacing: -0.025em;
+  }
+
+  .rows {
+    flex: 1 1 0;
+    min-width: 0;
+    align-self: flex-end;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 24px 8px;
+    border-bottom: 1px solid var(--gr-line);
+  }
+
+  .mono {
+    flex: none;
+    width: 120px;
+    font: 500 12px/16px var(--gr-font-mono);
+    letter-spacing: 0.96px;
+    text-transform: uppercase;
+    color: var(--gr-text-3);
+  }
+
+  .value {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 600 28px/34px var(--gr-font);
+    letter-spacing: -0.28px;
+  }
+
+  .footer {
+    display: flex;
+    gap: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--gr-line);
+  }
+
+  .brand,
+  .col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .wordmark {
+    font: 700 22px/28px var(--gr-font);
+    letter-spacing: -0.22px;
+  }
+
+  .tagline {
+    font: 400 18px/28px var(--gr-font);
+    letter-spacing: -0.054px;
+    color: var(--gr-text-3);
+  }
+
+  .col .mono {
+    width: auto;
+  }
+
+  .list,
+  .item {
+    font: 400 18px/28px var(--gr-font);
+    letter-spacing: -0.054px;
+    color: var(--gr-text-2);
+  }
+
+  .link:hover {
+    color: var(--gr-text);
+  }
+
+  .requisites {
+    font: 400 12px/16px var(--gr-font-mono);
+    letter-spacing: 0.24px;
+    color: var(--gr-text-3);
+  }
+</style>
