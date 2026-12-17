@@ -1,0 +1,153 @@
+---
+/*
+  Полоса партнёров (186:2598): 9 логотипов в ряд, ячейки равной ширины,
+  разделители 1 px. Подписи и ссылок в макете нет.
+  Анимация (по просьбе пользователя 2026-12-17): бесконечная бегущая лента с параметрами
+  карусели «They are writing about us» на 0xprocessing.com (Swiper: loop, autoplay delay 0,
+  easing linear, pauseOnMouseEnter; там 5 с на слайд ≈ 72 px/с). При prefers-reduced-motion
+  лента стоит, показан исходный ряд из макета. Логотипы размещены с
+  подтверждения пользователя (2026-12-17). SVG: ВШЭ, 2V Media, IX/VII;
+  остальные в макете растровые (ждём векторы).
+*/
+import industry from '../../assets/grantrunners/partners/industry.webp';
+import sova from '../../assets/grantrunners/partners/sova.webp';
+import hse from '../../assets/grantrunners/partners/hse.svg';
+import media2v from '../../assets/grantrunners/partners/2v-media.svg';
+import ixvii from '../../assets/grantrunners/partners/ix-vii.svg';
+import kinotseh from '../../assets/grantrunners/partners/kinotseh.webp';
+import snisary from '../../assets/grantrunners/partners/snisary.webp';
+import dalniy from '../../assets/grantrunners/partners/dalniy-vostorg.webp';
+import hotPixel from '../../assets/grantrunners/partners/hot-pixel.webp';
+
+interface Logo {
+  name: string;
+  src: string;
+  w: number;
+  h: number;
+  opacity?: number;
+  round?: boolean;
+}
+
+// Копии нужны для бесшовного цикла: ряд из 9 ячеек × 160 px = 1440 px, четыре копии закрывают экраны до ~4300 px
+const copies = [0, 1, 2, 3];
+
+const logos: Logo[] = [
+  { name: 'Индустрия (школа кино)', src: industry.src, w: 112, h: 50, opacity: 0.55 },
+  { name: 'Сова (киностудия)', src: sova.src, w: 48, h: 48, opacity: 0.8, round: true },
+  { name: 'Школа дизайна НИУ ВШЭ', src: hse.src, w: 124, h: 23.56 },
+  { name: '2V Media', src: media2v.src, w: 67, h: 38 },
+  { name: 'IX/VII (ИИ-студия)', src: ixvii.src, w: 89, h: 34 },
+  { name: 'Киноцех', src: kinotseh.src, w: 102, h: 40 },
+  { name: 'Snisary cinema', src: snisary.src, w: 85, h: 40 },
+  { name: 'Дальний Восторг Продакшн', src: dalniy.src, w: 86, h: 40 },
+  { name: 'hot pixel', src: hotPixel.src, w: 108, h: 26 },
+];
+---
+
+<section class="partners" aria-label="Партнёры">
+  <div class="viewport">
+    <ul class="track">
+      {
+        copies.map((copy) =>
+          logos.map((l) => (
+            <li class:list={['cell', { dup: copy > 0 }]} aria-hidden={copy > 0 ? 'true' : undefined}>
+              <img
+                class:list={['logo', { round: l.round }]}
+                src={l.src}
+                alt={copy > 0 ? '' : l.name}
+                width={l.w}
+                height={l.h}
+                style={l.opacity ? `opacity:${l.opacity}` : undefined}
+                loading="lazy"
+              />
+            </li>
+          ))
+        )
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* В макете 50 px до и после полосы (первый экран кончается на 1024, полоса на 1074–1130, «О нас» с 1180) */
+  .partners {
+    padding: 50px 0;
+  }
+
+  .viewport {
+    overflow: hidden;
+  }
+
+  .track {
+    --cell: 160px;
+    --count: 9;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    /* 1440 px за 20 с = 72 px/с, как у карусели-образца */
+    animation: marquee 20s linear infinite;
+  }
+
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
+
+  .cell {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--cell);
+    height: 56px;
+  }
+
+  /* Разделитель 1×28 между ячейками */
+  .cell::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 1px;
+    height: 28px;
+    background: var(--gr-line);
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translate3d(calc(var(--cell) * var(--count) * -1), 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+      width: 100%;
+    }
+
+    .cell {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+    }
+
+    .cell:first-child::after {
+      display: none;
+    }
+
+    .dup {
+      display: none;
+    }
+  }
+
+  .logo {
+    display: block;
+    flex: none;
+  }
+
+  /* Логотип «Индустрии» в макете растянут в рамку 112×50 */
+  .logo.round {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+</style>
