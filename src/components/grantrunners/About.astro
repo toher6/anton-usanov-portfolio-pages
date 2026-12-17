@@ -1,0 +1,78 @@
+---
+/* 2 Цифры / О нас (55:605). По макету блок будет анимирован позже */
+import SectionLabel from './SectionLabel.astro';
+---
+
+<section class="about" id="about">
+  <SectionLabel>О нас</SectionLabel>
+  <p class="lead">
+    Мы — консалтинг полного цикла по грантам<br />и госфинансированию. Подбираем конкурс<br />под ваш проект,
+    упаковываем идею, готовим заявку и ведём до подачи.<br />Знаем, как комиссии оценивают проекты,<br />и готовим заявку под
+    критерии грантодателя.<br />Работаем по всей стране, от Калининграда<br />до Дальнего Востока.
+  </p>
+  <div class="metrics">
+    <div class="metric">
+      <p class="more">более</p>
+      <p class="num">1 млрд</p>
+      <p class="cap">рублей привлекли для клиентов</p>
+    </div>
+    <div class="metric">
+      <p class="more">более</p>
+      <p class="num">100</p>
+      <p class="cap">поданных проектов</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
+    padding: 96px var(--gr-gutter);
+    border-top: 1px solid var(--gr-line);
+  }
+
+  .lead {
+    width: 100%;
+    font: 600 clamp(36px, 3.89vw, 56px) / 1.0714 var(--gr-font);
+    letter-spacing: -0.02em;
+    /* Градиент текста из макета: от text к серому на середине блока */
+    background: linear-gradient(to bottom, #f2f5f7, #8e9091 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .metrics {
+    display: flex;
+    gap: 96px;
+    white-space: nowrap;
+  }
+
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0;
+  }
+
+  .more {
+    font: 600 clamp(36px, 3.89vw, 56px) / 1.0714 var(--gr-font);
+    letter-spacing: -0.02em;
+    color: var(--gr-text-2);
+  }
+
+  .num {
+    font: 700 clamp(72px, 8.33vw, 120px) / 1 var(--gr-font);
+    letter-spacing: -0.03em;
+  }
+
+  .cap {
+    font: 400 20px/30px var(--gr-font);
+    letter-spacing: -0.1px;
+    color: var(--gr-text-2);
+  }
+</style>
