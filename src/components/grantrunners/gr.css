@@ -4,8 +4,18 @@
   Токены — из Figma (файл Grantrunners — Website, режим Dark), см. handoff.
 */
 
-/* Inter и JetBrains Mono — открытые шрифты (OFL), самохост из /public/fonts/grantrunners.
-   Variable-файлы Fontsource: одно начертание на подмножество символов */
+/* Inter — открытый шрифт (OFL), самохост из /public/fonts/grantrunners (variable-файлы Fontsource).
+   Ordina — заголовки и большие цифры. Права на веб-использование не подтверждены, поэтому файл
+   Ordina-Regular.ttf лежит только локально и исключён из git (.git/info/exclude). Без файла
+   (на опубликованном сайте) заголовки показываются шрифтом Inter */
+@font-face {
+  font-family: 'Ordina';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/grantrunners/Ordina-Regular.ttf') format('truetype');
+}
+
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -20,23 +30,6 @@
   font-weight: 100 900;
   font-display: swap;
   src: url('/fonts/grantrunners/inter-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 100 800;
-  font-display: swap;
-  src: url('/fonts/grantrunners/jetbrains-mono-cyrillic.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 100 800;
-  font-display: swap;
-  src: url('/fonts/grantrunners/jetbrains-mono-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -56,16 +49,15 @@
   --gr-accent-2: #df2cd0; /* color/accent-2: нумерация шагов */
   --gr-link: #05a5ae; /* ссылка согласия в форме (из макета) */
 
-  /* Боковое поле: 64 px, а на экранах шире 1440 контент остаётся колонкой 1312 по центру.
-     Проценты считаются на месте использования (padding), от ширины блока */
-  --gr-gutter: max(64px, calc(50% - 656px));
+  /* Боковое поле от края экрана: всегда 64 px (по просьбе пользователя 2026-12-17), контент тянется на всю ширину */
+  --gr-gutter: 64px;
 
   --gr-radius-sm: 4px;
   --gr-radius-md: 8px;
   --gr-radius-full: 999px;
 
   --gr-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --gr-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --gr-font-display: 'Ordina', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
 *,

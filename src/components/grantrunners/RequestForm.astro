@@ -9,7 +9,7 @@ import Button from './Button.astro';
 <section class="request" id="request">
   <div class="head">
     <h2>Гранты — это не лотерея, это система.<br />Мы знаем, как в ней работать</h2>
-    <p class="sub">Заполните заявку, мы свяжемся с вами и разберём ваш проект</p>
+    <p class="sub">Оставьте заявку: мы свяжемся с вами и вместе разберём ваш проект.</p>
   </div>
   <form class="form" data-request-form novalidate>
     <div class="fields">
@@ -72,13 +72,12 @@ import Button from './Button.astro';
   }
 
   h2 {
-    font: 600 clamp(36px, 3.89vw, 56px) / 1.0714 var(--gr-font);
+    font: 400 clamp(30px, 3.06vw, 44px) / 1.1818 var(--gr-font-display);
     letter-spacing: -0.02em;
   }
 
   .sub {
-    font: 400 20px/30px var(--gr-font);
-    letter-spacing: -0.1px;
+    font: 400 14px/22px var(--gr-font);
     color: var(--gr-text-2);
   }
 
@@ -123,15 +122,14 @@ import Button from './Button.astro';
 
   .input {
     width: 100%;
-    height: 55px;
+    height: 48px;
     padding: 8px 0 16px;
     background: transparent;
     border: 0;
     border-bottom: 1px solid var(--gr-line);
     border-radius: 0;
     color: var(--gr-text);
-    font: 400 20px/30px var(--gr-font);
-    letter-spacing: -0.1px;
+    font: 400 14px/22px var(--gr-font);
     transition: border-color 0.2s ease;
   }
 

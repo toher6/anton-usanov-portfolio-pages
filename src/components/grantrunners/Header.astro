@@ -2,18 +2,18 @@
 /* 0 Шапка (55:173). Ссылка Telegram и логотип: заглушки, см. комментарии */
 import Button from './Button.astro';
 import Arrow from './Arrow.astro';
-import wordmark from '../../assets/grantrunners/wordmark.svg';
+import logo from '../../assets/grantrunners/logo-header.svg';
 ---
 
 <header class="header">
   <a href="#top" class="brand" aria-label="Грантраннерс">
-    <img src={wordmark.src} alt="Грантраннерс" width="180" height="20" />
+    <img src={logo.src} alt="Грантраннерс" width="197" height="18" />
   </a>
   <nav class="nav" aria-label="Основная навигация">
     <a href="#about" class="link">О нас</a>
     <a href="#services" class="link">Услуги</a>
     <!-- Заглушка: ссылка на канал не подтверждена -->
-    <a href="#" class="link tg">Telegram <Arrow size={13} /></a>
+    <a href="#" class="link tg">Telegram <Arrow size={12} /></a>
     <Button variant="secondary" href="#request">Обсудить проект</Button>
   </nav>
 </header>
@@ -26,7 +26,7 @@ import wordmark from '../../assets/grantrunners/wordmark.svg';
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 85px;
+    min-height: 87px;
     padding: 16px var(--gr-gutter);
     background: var(--gr-bg);
     border-bottom: 1px solid var(--gr-line);
@@ -34,8 +34,8 @@ import wordmark from '../../assets/grantrunners/wordmark.svg';
 
   .brand {
     display: block;
-    width: 180px;
-    height: 20px;
+    width: 196.695px;
+    height: 18px;
   }
 
   .brand img {
@@ -51,8 +51,8 @@ import wordmark from '../../assets/grantrunners/wordmark.svg';
   }
 
   .link {
-    font: 600 16px/20px var(--gr-font);
-    letter-spacing: -0.032px;
+    font: 600 14px/22px var(--gr-font);
+    letter-spacing: -0.028px;
     transition: color 0.2s ease;
   }
 

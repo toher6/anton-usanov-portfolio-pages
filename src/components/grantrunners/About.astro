@@ -6,9 +6,9 @@ import SectionLabel from './SectionLabel.astro';
 <section class="about" id="about">
   <SectionLabel>О нас</SectionLabel>
   <p class="lead">
-    Мы — консалтинг полного цикла по грантам<br />и госфинансированию. Подбираем конкурс<br />под ваш проект,
-    упаковываем идею, готовим заявку и ведём до подачи.<br />Знаем, как комиссии оценивают проекты,<br />и готовим заявку под
-    критерии грантодателя.<br />Работаем по всей стране, от Калининграда<br />до Дальнего Востока.
+    Мы — консалтинг полного цикла по грантам и госфинансированию. Подбираем конкурс под ваш проект, упаковываем идею,
+    готовим заявку и ведём до подачи. Знаем, как комиссии оценивают проекты, и готовим заявку под критерии
+    грантодателя. Работаем по всей стране, от Калининграда до Дальнего Востока.
   </p>
   <div class="metrics">
     <div class="metric">
@@ -24,6 +24,32 @@ import SectionLabel from './SectionLabel.astro';
   </div>
 </section>
 
+<script>
+  // Заливка текста растёт со скроллом: от 0, когда блок входит в экран снизу, до 1, когда его низ дошёл до середины экрана.
+  // При prefers-reduced-motion остаётся состояние из макета.
+  const lead = document.querySelector<HTMLElement>('.about .lead');
+  if (lead && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = lead.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh * 0.85; // верх блока на 85% высоты экрана
+      const end = vh * 0.5; // низ блока на середине экрана
+      const total = start - end + rect.height;
+      const done = start - rect.top;
+      const fill = Math.min(1, Math.max(0, done / total));
+      lead.style.setProperty('--fill', fill.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    update();
+  }
+</script>
+
 <style>
   .about {
     display: flex;
@@ -36,10 +62,15 @@ import SectionLabel from './SectionLabel.astro';
 
   .lead {
     width: 100%;
-    font: 600 clamp(36px, 3.89vw, 56px) / 1.0714 var(--gr-font);
+    font: 400 clamp(30px, 3.06vw, 44px) / 1.1818 var(--gr-font-display);
     letter-spacing: -0.02em;
     /* Градиент текста из макета: от text к серому на середине блока */
-    background: linear-gradient(to bottom, #f2f5f7, #8e9091 50%);
+    /* --fill (0…1) задаёт скролл: при 0 — как в макете (белый сверху, серый с середины), при 1 — весь текст белый */
+    background: linear-gradient(
+      to bottom,
+      #f2f5f7 calc(var(--fill, 0) * 100%),
+      #8e9091 calc(var(--fill, 0) * 100% + 50%)
+    );
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -60,19 +91,19 @@ import SectionLabel from './SectionLabel.astro';
   }
 
   .more {
-    font: 600 clamp(36px, 3.89vw, 56px) / 1.0714 var(--gr-font);
+    font: 400 clamp(30px, 3.06vw, 44px) / 1.1818 var(--gr-font-display);
     letter-spacing: -0.02em;
     color: var(--gr-text-2);
   }
 
   .num {
+    /* В макете (Display/Numeral) цифры — Inter Bold; в директиве написано Ordina, расхождение отмечено в отчёте */
     font: 700 clamp(72px, 8.33vw, 120px) / 1 var(--gr-font);
     letter-spacing: -0.03em;
   }
 
   .cap {
-    font: 400 20px/30px var(--gr-font);
-    letter-spacing: -0.1px;
+    font: 400 14px/22px var(--gr-font);
     color: var(--gr-text-2);
   }
 </style>
