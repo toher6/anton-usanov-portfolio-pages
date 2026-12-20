@@ -33,23 +33,11 @@ const contacts = [
     </ul>
   </div>
   <div class="footer">
-    <div class="brand">
-      <img class="logo" src={logo.src} alt="Грантраннерс" width="180" height="17" />
-      <p class="tagline">Поможем подготовить проект к подаче на грант.</p>
-    </div>
-    <div class="col">
-      <p class="mono">КОНТАКТЫ</p>
-      <div class="list">
-        <p>@grantrunners</p>
-        <p>hello@grantrunners.ru</p>
-        <p>t.me/grantrunner</p>
-      </div>
-    </div>
-    <div class="col">
-      <p class="mono">ПАРТНЁР</p>
-      <p class="item">Юридические услуги оказывает 4/3 Agency</p>
+    <img class="logo" src={logo.src} alt="Грантраннерс" width="180" height="17" />
+    <div class="legal">
+      <p>Партнёр 4/3 Agency</p>
       <!-- Заглушка: политика конфиденциальности не получена -->
-      <a href="#" class="item link">Политика конфиденциальности</a>
+      <a href="#" class="link">Политика конфиденциальности</a>
     </div>
   </div>
   <!-- Заглушка: вымышленные реквизиты -->
@@ -110,18 +98,10 @@ const contacts = [
 
   .footer {
     display: flex;
-    gap: 64px;
+    align-items: center;
+    justify-content: space-between;
     padding-top: 48px;
     border-top: 1px solid var(--gr-line);
-  }
-
-  .brand,
-  .col {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
   }
 
   .logo {
@@ -130,19 +110,12 @@ const contacts = [
     height: 16.5px;
   }
 
-  .tagline {
-    font: 400 14px/22px var(--gr-font);
-    color: var(--gr-text-3);
-  }
-
-  .col .mono {
-    width: auto;
-  }
-
-  .list,
-  .item {
-    font: 400 14px/22px var(--gr-font);
+  .legal {
+    display: flex;
+    gap: 48px;
+    font: 400 15px/24px var(--gr-font);
     color: var(--gr-text-2);
+    white-space: nowrap;
   }
 
   .link:hover {

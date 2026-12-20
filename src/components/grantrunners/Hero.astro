@@ -1,18 +1,33 @@
 ---
-/* Первый экран (55:623). Фон — статичная картинка, анимация позже */
+/*
+  Первый экран (55:623). Фон: картинка A-glow-violet-v2 и зацикленное видео поверх неё
+  (hero-bg/A-glow-violet-loop-v3.mp4, первый кадр совпадает с картинкой). При
+  prefers-reduced-motion видео не загружается, остаётся только картинка.
+  Лента партнёров (207:391) лежит внутри первого экрана, под кнопками.
+*/
 import Button from './Button.astro';
 import Arrow from './Arrow.astro';
+import Partners from './Partners.astro';
 import heroBg from '../../assets/grantrunners/hero-bg.webp';
 ---
 
 <section class="hero" id="top">
   <div class="bg" aria-hidden="true">
-    <img src={heroBg.src} alt="" width="2736" height="1536" fetchpriority="high" />
+    <img src={heroBg.src} alt="" width="2752" height="1536" fetchpriority="high" />
+    <!-- src подставляет скрипт ниже, если пользователь не просил уменьшить движение -->
+    <video
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster={heroBg.src}
+      data-src="/grantrunners/hero-loop.mp4"
+      tabindex="-1"></video>
   </div>
   <div class="content">
     <div class="text">
       <h1>Подготовим ваш проект<br />к подаче на грант</h1>
-      <p class="sub">Найдём подходящий конкурс, упакуем проект и подадим заявку вместе с вами.</p>
+      <p class="sub">Подберём конкурс, соберём заявку под критерии грантодателя и проведём по всему пути.</p>
     </div>
     <div class="buttons">
       <Button variant="primary" href="#services">Наши услуги</Button>
@@ -20,13 +35,27 @@ import heroBg from '../../assets/grantrunners/hero-bg.webp';
       <Button variant="secondary" href="#">Telegram-канал <Arrow size={12} /></Button>
     </div>
   </div>
+  <Partners />
 </section>
 
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.hero video[data-src]');
+  if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.src = video.dataset.src ?? '';
+    video.play().catch(() => {
+      /* автозапуск заблокирован: остаётся постер */
+    });
+  }
+</script>
+
 <style>
+  /* Макет: контент начинается на 422 px, лента заканчивается на 996, низ экрана 1023 */
   .hero {
     position: relative;
+    display: flex;
+    flex-direction: column;
     height: 1024px;
-    padding: 574px var(--gr-gutter) 0;
+    padding: 423px 0 27px;
     overflow: hidden;
   }
 
@@ -39,19 +68,28 @@ import heroBg from '../../assets/grantrunners/hero-bg.webp';
     height: 1104px;
   }
 
-  .bg img {
+  .bg img,
+  .bg video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 100%;
   }
 
+  /* Затемнение снизу: color/bg от 60% высоты */
   .bg::after {
     content: '';
     position: absolute;
     inset: 0;
     background: linear-gradient(to bottom, rgba(8, 11, 16, 0) 60%, var(--gr-bg));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg video {
+      display: none;
+    }
   }
 
   .content {
@@ -60,6 +98,7 @@ import heroBg from '../../assets/grantrunners/hero-bg.webp';
     flex-direction: column;
     align-items: flex-start;
     gap: 44px;
+    padding-inline: var(--gr-gutter);
   }
 
   .text {
@@ -75,12 +114,17 @@ import heroBg from '../../assets/grantrunners/hero-bg.webp';
   }
 
   .sub {
-    font: 400 16px/24px var(--gr-font);
+    font: 400 15px/24px var(--gr-font);
     color: var(--gr-text-2);
   }
 
   .buttons {
     display: flex;
     gap: 16px;
+  }
+
+  /* 44 px зазор + 120 px верхнего отступа ленты в макете */
+  .hero > :global(.partners) {
+    margin-top: 164px;
   }
 </style>
