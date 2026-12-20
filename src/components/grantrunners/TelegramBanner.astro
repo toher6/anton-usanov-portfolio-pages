@@ -1,5 +1,5 @@
 ---
-/* 8 Telegram-канал (70:108). Фон — заглушка из того же исходника, что и первый экран */
+/* 8 Telegram-канал (70:108). Фон: services-bg/5-telegram-glass-plane, сдвинут вправо на 12%, слева подложка color/bg */
 import Button from './Button.astro';
 import telegramBg from '../../assets/grantrunners/telegram-bg.webp';
 ---
@@ -7,7 +7,7 @@ import telegramBg from '../../assets/grantrunners/telegram-bg.webp';
 <section class="banner-wrap">
   <div class="banner" id="telegram">
     <div class="bg" aria-hidden="true">
-      <img src={telegramBg.src} alt="" width="2624" height="1473" loading="lazy" />
+      <img src={telegramBg.src} alt="" width="2400" height="1018" loading="lazy" />
     </div>
     <div class="head">
       <div class="left">
@@ -33,8 +33,7 @@ import telegramBg from '../../assets/grantrunners/telegram-bg.webp';
     border: 1px solid var(--gr-line);
     border-radius: var(--gr-radius-md);
     overflow: hidden;
-    /* подложка: белый 3%, картинка в режиме lighten, затемнение 20% */
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--gr-bg);
   }
 
   .bg {
@@ -46,19 +45,21 @@ import telegramBg from '../../assets/grantrunners/telegram-bg.webp';
 
   .bg img {
     position: absolute;
+    left: 12%;
+    top: -26.67%;
     width: 100%;
-    height: 196.94%;
-    left: -9.03%;
-    top: -25.24%;
+    height: 153.34%;
     max-width: none;
-    mix-blend-mode: lighten;
   }
 
+  /* Поверх: горизонтальный градиент (слева 0,8, к 50% 0,4, справа 0) и заливка 35% */
   .bg::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.2);
+    background:
+      linear-gradient(90deg, rgba(8, 11, 16, 0.8) 0%, rgba(8, 11, 16, 0.4) 50%, rgba(8, 11, 16, 0) 100%),
+      linear-gradient(rgba(8, 11, 16, 0.35), rgba(8, 11, 16, 0.35));
   }
 
   .head {
@@ -81,7 +82,7 @@ import telegramBg from '../../assets/grantrunners/telegram-bg.webp';
   }
 
   .sub {
-    font: 400 14px/22px var(--gr-font);
+    font: 400 15px/24px var(--gr-font);
     color: var(--gr-text-2);
   }
 </style>

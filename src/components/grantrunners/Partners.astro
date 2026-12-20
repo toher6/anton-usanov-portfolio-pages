@@ -1,15 +1,15 @@
 ---
 /*
-  Полоса партнёров (186:2598): 9 логотипов в ряд, ячейки равной ширины,
+  Полоса партнёров (207:391, внутри первого экрана под кнопками): 9 логотипов в ряд, ячейки равной ширины,
   разделители 1 px. Подписи и ссылок в макете нет.
   Анимация (по просьбе пользователя 2026-12-17): бесконечная бегущая лента с параметрами
   карусели «They are writing about us» на 0xprocessing.com (Swiper: loop, autoplay delay 0,
-  easing linear, pauseOnMouseEnter; там 5 с на слайд ≈ 72 px/с). При prefers-reduced-motion
-  лента стоит, показан исходный ряд из макета. Логотипы размещены с
+  easing linear; там 5 с на слайд ≈ 72 px/с). Остановки при наведении нет (правка visual 2026-12-20).
+  При prefers-reduced-motion лента стоит, показан исходный ряд из макета. Логотипы размещены с
   подтверждения пользователя (2026-12-17). SVG: ВШЭ, 2V Media, IX/VII;
   остальные в макете растровые (ждём векторы).
 */
-import industry from '../../assets/grantrunners/partners/industry.webp';
+import shkolaKino from '../../assets/grantrunners/partners/shkola-kino.webp';
 import sova from '../../assets/grantrunners/partners/sova.webp';
 import hse from '../../assets/grantrunners/partners/hse.svg';
 import media2v from '../../assets/grantrunners/partners/2v-media.svg';
@@ -32,7 +32,8 @@ interface Logo {
 const copies = [0, 1, 2, 3];
 
 const logos: Logo[] = [
-  { name: 'Индустрия (школа кино)', src: industry.src, w: 112, h: 50, opacity: 0.55 },
+  // Растр из Figma (перекрашен в #7B8793), ждём вектор
+  { name: 'Школа кино и телевидения', src: shkolaKino.src, w: 133, h: 30 },
   { name: 'Сова (киностудия)', src: sova.src, w: 48, h: 48, opacity: 0.8, round: true },
   { name: 'Школа дизайна НИУ ВШЭ', src: hse.src, w: 124, h: 23.56 },
   { name: '2V Media', src: media2v.src, w: 67, h: 38 },
@@ -69,9 +70,9 @@ const logos: Logo[] = [
 </section>
 
 <style>
-  /* В макете 50 px до и после полосы (первый экран кончается на 1024, полоса на 1074–1130, «О нас» с 1180) */
+  /* Отступ сверху (164 px от кнопок) и снизу задаёт первый экран */
   .partners {
-    padding: 50px 0;
+    position: relative;
   }
 
   .viewport {
@@ -86,10 +87,6 @@ const logos: Logo[] = [
     width: max-content;
     /* 1440 px за 20 с = 72 px/с, как у карусели-образца */
     animation: marquee 20s linear infinite;
-  }
-
-  .viewport:hover .track {
-    animation-play-state: paused;
   }
 
   .cell {

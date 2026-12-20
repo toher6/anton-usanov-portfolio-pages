@@ -45,7 +45,9 @@
   --gr-accent-12: rgba(1, 227, 238, 0.12); /* color/accent-12 */
   --gr-accent-35: rgba(1, 227, 238, 0.35); /* color/accent-35 */
   --gr-on-accent: #031014; /* color/on-accent */
-  --gr-accent-2: #df2cd0; /* color/accent-2: нумерация шагов */
+  --gr-accent-2: #df2cd0; /* color/accent-2: нумерация шагов, обводка secondary-кнопки */
+  --gr-accent-2-35: rgba(223, 44, 208, 0.35); /* color/accent-2-35: обводка secondary-кнопки по умолчанию */
+  --gr-error: #ff6b7a; /* color/error: ошибки формы */
   --gr-link: #05a5ae; /* ссылка согласия в форме (из макета) */
 
   /* Боковое поле от края экрана: всегда 64 px (по просьбе пользователя 2026-12-17), контент тянется на всю ширину */

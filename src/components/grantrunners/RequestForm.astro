@@ -1,74 +1,246 @@
 ---
 /*
-  7 Заявка (55:735). Бэкенда нет: отправка — заглушка.
+  7 Заявка (55:735) и её состояния (кадры 216:267 отправка, 216:345 успех, 216:364 ошибки пустых полей,
+  216:401 ошибки формата, 216:434 ошибка отправки). Бэкенда нет: отправка — имитация, данные никуда не уходят.
+  Показать ошибку отправки: адрес страницы с ?form=error.
   Согласие на обработку персональных данных и политика не получены (handoff).
 */
 import Button from './Button.astro';
 ---
 
-<section class="request" id="request">
-  <div class="head">
-    <h2>Гранты — это не лотерея, это система.<br />Мы знаем, как в ней работать</h2>
-    <p class="sub">Оставьте заявку: мы свяжемся с вами и вместе разберём ваш проект.</p>
-  </div>
-  <form class="form" data-request-form novalidate>
-    <div class="fields">
-      <label class="field">
-        <span class="label">ИМЯ</span>
-        <input class="input" type="text" name="name" autocomplete="name" />
-      </label>
-      <div class="pair">
-        <label class="field">
-          <span class="label">TELEGRAM</span>
-          <input class="input" type="text" name="telegram" placeholder="@никнейм" />
-        </label>
-        <label class="field">
-          <span class="label">EMAIL</span>
-          <input class="input" type="email" name="email" autocomplete="email" />
-        </label>
+<section class="request" id="request" data-request>
+  <div class="form-row" data-form-row>
+    <div class="head">
+      <h2>Гранты — это не лотерея, это система.<br />Мы знаем, как в ней работать</h2>
+      <p class="sub">Оставьте заявку: мы свяжемся с вами и вместе разберём ваш проект.</p>
+    </div>
+    <form class="form" data-request-form novalidate>
+      <div class="fields">
+        <div class="group">
+          <label class="field">
+            <span class="label">ИМЯ</span>
+            <input class="input" type="text" name="name" autocomplete="name" aria-describedby="err-name" />
+          </label>
+          <p class="error" id="err-name" data-error="name" hidden>Подскажите, как к вам обращаться</p>
+        </div>
+        <div class="group">
+          <div class="pair">
+            <div class="group">
+              <label class="field">
+                <span class="label">TELEGRAM</span>
+                <input
+                  class="input"
+                  type="text"
+                  name="telegram"
+                  placeholder="@никнейм"
+                  autocapitalize="off"
+                  aria-describedby="err-contact err-telegram"
+                />
+              </label>
+              <p class="error" id="err-telegram" data-error="telegram" hidden>Проверьте ник, например @nickname</p>
+            </div>
+            <div class="group">
+              <label class="field">
+                <span class="label">EMAIL</span>
+                <input
+                  class="input"
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  aria-describedby="err-contact err-email"
+                />
+              </label>
+              <p class="error" id="err-email" data-error="email" hidden>Проверьте адрес, например name@example.com</p>
+            </div>
+          </div>
+          <p class="error" id="err-contact" data-error="contact" hidden>
+            Оставьте Telegram или почту, чтобы мы могли с вами связаться
+          </p>
+        </div>
+        <div class="group">
+          <label class="field">
+            <span class="label">ПРОЕКТ ИЛИ ВОПРОС</span>
+            <input
+              class="input"
+              type="text"
+              name="message"
+              placeholder="Кратко опишите ваш проект и запрос"
+              aria-describedby="err-message"
+            />
+          </label>
+          <p class="error" id="err-message" data-error="message" hidden>Расскажите в паре слов о проекте или вопросе</p>
+        </div>
+        <div class="group">
+          <label class="consent">
+            <input class="check" type="checkbox" name="consent" aria-describedby="err-consent" />
+            <span>
+              Согласен на обработку персональных данных.
+              <!-- Заглушка: политика конфиденциальности не получена -->
+              <a href="#" class="policy">Политика конфиденциальности</a>
+            </span>
+          </label>
+          <p class="error" id="err-consent" data-error="consent" hidden>
+            Без согласия на обработку персональных данных мы не сможем принять заявку
+          </p>
+        </div>
       </div>
-      <label class="field">
-        <span class="label">ПРОЕКТ ИЛИ ВОПРОС</span>
-        <input class="input" type="text" name="message" placeholder="Кратко опишите ваш проект и запрос" />
-      </label>
-      <label class="consent">
-        <input class="check" type="checkbox" name="consent" />
-        <span>
-          Согласен на обработку персональных данных.
-          <!-- Заглушка: политика конфиденциальности не получена -->
-          <a href="#" class="policy">Политика конфиденциальности</a>
-        </span>
-      </label>
-    </div>
-    <div class="submit">
-      <Button variant="primary" type="submit">Отправить заявку</Button>
-      <p class="status" data-status hidden>Прототип: отправка не подключена, данные никуда не уходят.</p>
-    </div>
-  </form>
+      <p class="error" data-error="send" role="alert" hidden>
+        Не получилось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram.
+      </p>
+      <div class="submit">
+        <Button variant="primary" type="submit" data-submit>Отправить заявку</Button>
+      </div>
+    </form>
+  </div>
+  <div class="done" data-done hidden tabindex="-1">
+    <p class="thanks">Спасибо, заявка у нас.</p>
+    <p class="sub">Свяжемся с вами и вместе разберём проект.</p>
+    <Button variant="secondary" type="button" data-reset>Отправить ещё одну</Button>
+  </div>
 </section>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('[data-request-form]');
-  const status = form?.querySelector<HTMLElement>('[data-status]');
+  const root = document.querySelector<HTMLElement>('[data-request]');
+  const form = root?.querySelector<HTMLFormElement>('[data-request-form]');
+  const row = root?.querySelector<HTMLElement>('[data-form-row]');
+  const done = root?.querySelector<HTMLElement>('[data-done]');
+  const submit = root?.querySelector<HTMLButtonElement>('[data-submit]');
+  const errors = root ? Array.from(root.querySelectorAll<HTMLElement>('[data-error]')) : [];
+
+  const TELEGRAM = /^@?[A-Za-z0-9_]{5,32}$/;
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setError(key: string, on: boolean) {
+    const el = errors.find((e) => e.dataset.error === key);
+    if (el) el.hidden = !on;
+    const field = form?.elements.namedItem(key);
+    if (field instanceof HTMLElement) {
+      field.classList.toggle('invalid', on);
+      field.setAttribute('aria-invalid', String(on));
+    }
+  }
+
+  function validate(): boolean {
+    if (!form) return false;
+    const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+    const name = v('name');
+    const tg = v('telegram');
+    const mail = v('email');
+    const msg = v('message');
+    const consent = (form.elements.namedItem('consent') as HTMLInputElement).checked;
+
+    const noContact = !tg && !mail;
+    const tgBad = !!tg && !TELEGRAM.test(tg);
+    const mailBad = !!mail && !EMAIL.test(mail);
+
+    errors.forEach((e) => (e.hidden = true));
+    ['name', 'telegram', 'email', 'message', 'consent'].forEach((k) => setError(k, false));
+
+    setError('name', !name);
+    setError('message', !msg);
+    setError('consent', !consent);
+    setError('telegram', tgBad || noContact);
+    setError('email', mailBad || noContact);
+    // при пустых контактах общая подсказка вместо ошибок формата
+    const contactErr = errors.find((e) => e.dataset.error === 'contact');
+    if (contactErr) contactErr.hidden = !noContact;
+    // подсказки формата показываем только при неверном формате, при пустых полях она общая
+    (errors.find((e) => e.dataset.error === 'telegram') as HTMLElement).hidden = !tgBad;
+    (errors.find((e) => e.dataset.error === 'email') as HTMLElement).hidden = !mailBad;
+
+    const ok = !!name && !!msg && consent && !noContact && !tgBad && !mailBad;
+    if (!ok) {
+      const first = form.querySelector<HTMLElement>('.invalid');
+      first?.focus();
+    }
+    return ok;
+  }
+
+  function setSending(on: boolean) {
+    if (!submit) return;
+    submit.disabled = on;
+    submit.style.opacity = on ? '0.6' : '';
+    submit.textContent = on ? 'Отправляем…' : 'Отправить заявку';
+  }
+
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (status) status.hidden = false;
+    const sendErr = errors.find((x) => x.dataset.error === 'send');
+    if (sendErr) sendErr.hidden = true;
+    if (!validate()) return;
+    setSending(true);
+    // Имитация отправки: никаких запросов. Для показа ошибки отправки открыть страницу с ?form=error
+    const fail = new URLSearchParams(location.search).get('form') === 'error';
+    window.setTimeout(() => {
+      setSending(false);
+      if (fail) {
+        if (sendErr) sendErr.hidden = false;
+        return;
+      }
+      if (row) row.hidden = true;
+      if (done) {
+        done.hidden = false;
+        done.focus();
+      }
+    }, 1200);
+  });
+
+  root?.querySelector('[data-reset]')?.addEventListener('click', () => {
+    form?.reset();
+    errors.forEach((e) => (e.hidden = true));
+    form?.querySelectorAll('.invalid').forEach((el) => {
+      el.classList.remove('invalid');
+      el.removeAttribute('aria-invalid');
+    });
+    if (done) done.hidden = true;
+    if (row) row.hidden = false;
+    form?.querySelector<HTMLElement>('input')?.focus();
+  });
+
+  // Сброс ошибки поля при вводе
+  form?.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name) {
+      setError(t.name, false);
+      if (t.name === 'telegram' || t.name === 'email') {
+        const c = errors.find((x) => x.dataset.error === 'contact');
+        if (c) c.hidden = true;
+      }
+    }
   });
 </script>
 
 <style>
   .request {
-    display: flex;
-    flex-direction: column;
-    gap: 64px;
     padding: 96px var(--gr-gutter);
     border-top: 1px solid var(--gr-line);
   }
 
-  .head {
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  .form-row[hidden],
+  .done[hidden],
+  .error[hidden] {
+    display: none;
+  }
+
+  .head,
+  .done {
     display: flex;
     flex-direction: column;
     gap: 24px;
+  }
+
+  .done {
+    align-items: flex-start;
+  }
+
+  .done:focus {
+    outline: none;
   }
 
   h2 {
@@ -76,8 +248,14 @@ import Button from './Button.astro';
     letter-spacing: -0.02em;
   }
 
+  /* Заголовок успеха: H2-размер, но Inter Semi Bold (216:361) */
+  .thanks {
+    font: 600 44px/52px var(--gr-font);
+    letter-spacing: -2px;
+  }
+
   .sub {
-    font: 400 14px/22px var(--gr-font);
+    font: 400 15px/24px var(--gr-font);
     color: var(--gr-text-2);
   }
 
@@ -97,14 +275,20 @@ import Button from './Button.astro';
     gap: 32px;
   }
 
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
   .pair {
     display: flex;
     gap: 32px;
   }
 
-  .pair .field {
+  .pair .group {
     flex: 1 1 0;
-    min-width: 0;
   }
 
   /* Высота поля 80 как в макете: подчёркивание чуть выходит в зазор 32 */
@@ -116,7 +300,7 @@ import Button from './Button.astro';
   }
 
   .label {
-    font: 400 14px/20px var(--gr-font);
+    font: 400 13px/20px var(--gr-font);
     color: var(--gr-text-3);
   }
 
@@ -129,7 +313,7 @@ import Button from './Button.astro';
     border-bottom: 1px solid var(--gr-line);
     border-radius: 0;
     color: var(--gr-text);
-    font: 400 14px/22px var(--gr-font);
+    font: 400 15px/24px var(--gr-font);
     transition: border-color 0.2s ease;
   }
 
@@ -143,11 +327,22 @@ import Button from './Button.astro';
     border-bottom-color: var(--gr-accent);
   }
 
+  /* Ошибка: подчёркивание color/error, текст Body/S */
+  .input.invalid,
+  .input.invalid:focus {
+    border-bottom-color: var(--gr-error);
+  }
+
+  .error {
+    font: 400 13px/20px var(--gr-font);
+    color: var(--gr-error);
+  }
+
   .consent {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    font: 400 14px/20px var(--gr-font);
+    font: 400 13px/20px var(--gr-font);
     cursor: pointer;
   }
 
@@ -163,9 +358,13 @@ import Button from './Button.astro';
     cursor: pointer;
   }
 
+  .check.invalid {
+    border-color: var(--gr-error);
+  }
+
   .check:checked {
     background: var(--gr-accent);
-    border-color: var(--gr-accent);
+    border-color: var(--gr-text-3);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23031014' stroke-width='2'%3E%3Cpath d='m5 10.5 3.2 3.2L15 7'/%3E%3C/svg%3E");
   }
 
@@ -183,10 +382,5 @@ import Button from './Button.astro';
     display: flex;
     align-items: center;
     gap: 24px;
-  }
-
-  .status {
-    font: 400 14px/20px var(--gr-font);
-    color: var(--gr-text-3);
   }
 </style>
