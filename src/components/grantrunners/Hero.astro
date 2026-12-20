@@ -49,13 +49,16 @@ import heroBg from '../../assets/grantrunners/hero-bg.webp';
 </script>
 
 <style>
-  /* Макет: контент начинается на 422 px, лента заканчивается на 996, низ экрана 1023 */
+  /* Макет 1440×1024: контент с 423 px, лента заканчивается на 996. На экранах ниже 1024 первый экран
+     укорачивается до высоты окна, чтобы лента логотипов была видна без прокрутки (просьба пользователя 2026-12-20) */
   .hero {
     position: relative;
     display: flex;
     flex-direction: column;
-    height: 1024px;
-    padding: 423px 0 27px;
+    justify-content: flex-end;
+    height: clamp(640px, 100vh, 1024px);
+    height: clamp(640px, 100svh, 1024px);
+    padding: 120px 0 27px;
     overflow: hidden;
   }
 
@@ -65,7 +68,7 @@ import heroBg from '../../assets/grantrunners/hero-bg.webp';
     left: 0;
     right: 0;
     top: -80px;
-    height: 1104px;
+    height: calc(100% + 80px);
   }
 
   .bg img,
@@ -123,8 +126,9 @@ import heroBg from '../../assets/grantrunners/hero-bg.webp';
     gap: 16px;
   }
 
-  /* 44 px зазор + 120 px верхнего отступа ленты в макете */
+  /* В макете 164 px (44 зазор + 120 отступ ленты); на невысоком окне сжимается */
   .hero > :global(.partners) {
-    margin-top: 164px;
+    margin-top: clamp(56px, 12vh, 164px);
+    margin-top: clamp(56px, 12svh, 164px);
   }
 </style>
