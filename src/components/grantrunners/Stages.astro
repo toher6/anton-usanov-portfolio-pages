@@ -1,0 +1,134 @@
+---
+/*
+  4 Этапы работы (256:226): только метка и таймлайн из трёх этапов. Линия 2 px через центры точек
+  (градиент accent → accent-mid → accent-2 → прозрачный) и свечение под ней.
+*/
+import SectionLabel from './SectionLabel.astro';
+
+const stages = [
+  {
+    n: 1,
+    color: 'var(--gr-accent)',
+    title: 'Знакомимся',
+    text: 'Вы рассказываете о проекте, мы разбираем его вместе и предлагаем форматы сотрудничества.',
+  },
+  {
+    n: 2,
+    color: 'var(--gr-accent-mid)',
+    title: 'Собираем документы',
+    text: 'Подписываем договор, вы вносите предоплату.<br />Вместе собираем всё необходимое.',
+  },
+  {
+    n: 3,
+    color: 'var(--gr-accent-2)',
+    title: 'Подаём заявку',
+    text: 'Согласуем с вами заявку и загрузим её в личный кабинет заявителя.',
+  },
+];
+---
+
+<section class="stages" id="stages">
+  <SectionLabel>этапы работы</SectionLabel>
+  <ol class="timeline">
+    <li class="line-glow" aria-hidden="true"></li>
+    <li class="line" aria-hidden="true"></li>
+    {
+      stages.map((s) => (
+        <li class="stage" style={`--c:${s.color}`}>
+          <span class="dot">{s.n}</span>
+          <h3>{s.title}</h3>
+          <p set:html={s.text} />
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .stages {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 96px var(--gr-gutter);
+  }
+
+  .timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    padding-top: 32px;
+  }
+
+  /* Линия и её свечение абсолютные и лежат в списке как служебные пункты */
+  .line,
+  .line-glow {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .line {
+    top: 51px;
+    height: 2px;
+    border-radius: 1px;
+    background: linear-gradient(
+      90deg,
+      var(--gr-accent) 0%,
+      var(--gr-accent-mid) 34%,
+      var(--gr-accent-2) 68%,
+      rgba(223, 44, 208, 0) 100%
+    );
+  }
+
+  .line-glow {
+    top: 44px;
+    height: 16px;
+    border-radius: 8px;
+    background: linear-gradient(
+      90deg,
+      rgba(1, 227, 238, 0.55) 0%,
+      rgba(90, 107, 240, 0.55) 34%,
+      rgba(223, 44, 208, 0.55) 68%,
+      rgba(223, 44, 208, 0) 100%
+    );
+    filter: blur(20px);
+  }
+
+  .stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 64px 32px 0 0;
+  }
+
+  .dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--gr-bg);
+    border: 2px solid var(--c);
+    border-radius: 50%;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent);
+    font: 600 14px/20px var(--gr-font);
+  }
+
+  h3 {
+    font: 600 20px/28px var(--gr-font);
+  }
+
+  p {
+    font: 400 15px/24px var(--gr-font);
+    color: var(--gr-text-2);
+  }
+</style>

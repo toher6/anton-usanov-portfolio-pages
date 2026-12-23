@@ -1,0 +1,128 @@
+---
+/*
+  5 Другие услуги (258:228): три карточки 520 px с картинкой у нижнего края и кнопкой на форму.
+  Картинка: слой 300 px, background X bottom / 178,6% auto, поверх градиент color/bg 1 → 0,25 (40%) → 0 (60%).
+*/
+import SectionLabel from './SectionLabel.astro';
+import Button from './Button.astro';
+import bgAi from '../../assets/grantrunners/services-ai.webp';
+import bgLegal from '../../assets/grantrunners/services-legal.webp';
+import bgCreative from '../../assets/grantrunners/services-creative.webp';
+
+const cards = [
+  {
+    title: 'ИИ-консультации',
+    text: 'Пропишем использование нейросетей в договорах, разберём лицензии ИИ-сервисов и правила для заявок на гранты.',
+    bg: bgAi,
+    x: '100%',
+  },
+  {
+    title: 'Юридическое сопровождение',
+    text: 'Договоры со всеми участниками, товарные знаки, удостоверение национального фильма, претензии и суды.',
+    bg: bgLegal,
+    x: '91%',
+  },
+  {
+    title: 'Креативное продюсирование',
+    text: 'Соберём команду для выставок, образования, экспедиций и шоу, упакуем концепцию<br />и поддержим на переговорах.',
+    bg: bgCreative,
+    x: '100%',
+  },
+];
+---
+
+<section class="other" id="other">
+  <SectionLabel>другие услуги</SectionLabel>
+  <ul class="cards">
+    {
+      cards.map((c) => (
+        <li class="card">
+          <div class="pic" style={`--img:url(${c.bg.src});--x:${c.x}`} aria-hidden="true"></div>
+          <div class="text">
+            <h3>{c.title}</h3>
+            <p set:html={c.text} />
+          </div>
+          <Button variant="secondary" href="#request">
+            Оставить заявку
+          </Button>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="partner">Услуги оказывает партнёр 4/3 Agency</p>
+</section>
+
+<style>
+  .other {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 96px var(--gr-gutter);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    height: 520px;
+    padding: 32px;
+    overflow: hidden;
+    background: var(--gr-bg);
+    border: 1px solid var(--gr-line);
+    border-radius: var(--gr-radius-lg);
+  }
+
+  .pic {
+    position: absolute;
+    left: -1px;
+    bottom: -1px;
+    width: calc(100% + 2px);
+    height: 300px;
+    background: var(--img) var(--x) bottom / 178.6% auto no-repeat;
+    pointer-events: none;
+  }
+
+  .pic::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #080b10 0%, rgba(8, 11, 16, 0.25) 40%, rgba(8, 11, 16, 0) 60%);
+  }
+
+  .text,
+  .card :global(.btn) {
+    position: relative;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  h3 {
+    font: 600 20px/28px var(--gr-font);
+  }
+
+  p {
+    font: 400 15px/24px var(--gr-font);
+    color: var(--gr-text-2);
+  }
+
+  .partner {
+    align-self: stretch;
+    font: 400 13px/20px var(--gr-font);
+    color: var(--gr-text-3);
+    text-align: center;
+  }
+</style>

@@ -47,6 +47,8 @@
   --gr-on-accent: #031014; /* color/on-accent */
   --gr-accent-2: #df2cd0; /* color/accent-2: нумерация шагов, обводка secondary-кнопки */
   --gr-accent-2-35: rgba(223, 44, 208, 0.35); /* color/accent-2-35: обводка secondary-кнопки по умолчанию */
+  --gr-glow-blue: #2f3bd6; /* color/glow-blue */
+  --gr-accent-mid: #5a6bf0; /* color/accent-mid: середина линии этапов */
   --gr-error: #ff6b7a; /* color/error: ошибки формы */
   --gr-link: #05a5ae; /* ссылка согласия в форме (из макета) */
 
@@ -55,6 +57,7 @@
 
   --gr-radius-sm: 4px;
   --gr-radius-md: 8px;
+  --gr-radius-lg: 16px;
   --gr-radius-full: 999px;
 
   --gr-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;

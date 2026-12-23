@@ -1,0 +1,141 @@
+---
+/*
+  3 Форматы сотрудничества (248:518): заголовок H2 и бенто из пяти карточек.
+  Свечения карточек и иконки Phosphor Regular экспортированы из Figma как SVG (свечение уже содержит
+  размытые эллипсы и затемнение сверху вниз). Не анимируются.
+*/
+import SectionLabel from './SectionLabel.astro';
+import glowGrants from '../../assets/grantrunners/bento/glow-grants.svg';
+import glowMap from '../../assets/grantrunners/bento/glow-map.svg';
+import glowStrategy from '../../assets/grantrunners/bento/glow-strategy.svg';
+import glowDocsCheck from '../../assets/grantrunners/bento/glow-docs-check.svg';
+import glowDocsWrite from '../../assets/grantrunners/bento/glow-docs-write.svg';
+import iconBriefcase from '../../assets/grantrunners/bento/icon-briefcase.svg';
+import iconMap from '../../assets/grantrunners/bento/icon-map.svg';
+import iconStrategy from '../../assets/grantrunners/bento/icon-strategy.svg';
+import iconFileSearch from '../../assets/grantrunners/bento/icon-file-search.svg';
+import iconNotePencil from '../../assets/grantrunners/bento/icon-note-pencil.svg';
+
+const cards = [
+  {
+    wide: true,
+    glow: glowGrants,
+    icon: iconBriefcase,
+    title: 'Грантовое продюсирование',
+    text: 'Станем вашим проектным офисом и заранее готовим проекты к нужным конкурсам.',
+  },
+  { glow: glowMap, icon: iconMap, title: 'Карта грантов', text: 'Подберём гранты под ваши проекты.' },
+  {
+    glow: glowStrategy,
+    icon: iconStrategy,
+    title: 'Стратегическая сессия',
+    text: 'Изучим проект, проконсультируем и дадим письменные рекомендации по улучшению.',
+  },
+  {
+    glow: glowDocsCheck,
+    icon: iconFileSearch,
+    title: 'Проверка документации',
+    text: 'Проверим документы для подачи, которые подготовила ваша команда.',
+  },
+  {
+    glow: glowDocsWrite,
+    icon: iconNotePencil,
+    title: 'Разработка документации',
+    text: 'Подготовим документы заявки сами, включая сметы и презентации.',
+  },
+];
+---
+
+<section class="formats" id="formats">
+  <SectionLabel>форматы сотрудничества</SectionLabel>
+  <h2>Найдём подходящий конкурс, упакуем проект и подготовим заявку.</h2>
+  <ul class="bento">
+    {
+      cards.map((c) => (
+        <li class:list={['card', { wide: c.wide }]}>
+          <img class="glow" src={c.glow.src} alt="" aria-hidden="true" loading="lazy" />
+          <img class="icon" src={c.icon.src} alt="" aria-hidden="true" width="32" height="32" />
+          <div class="text">
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .formats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 96px var(--gr-gutter);
+  }
+
+  h2 {
+    max-width: 808px;
+    font: 400 44px/52px var(--gr-font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Сетка 1312, зазор 24: ряд 1 — 867 + 421, ряд 2 — три по 421 */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 32px;
+    overflow: hidden;
+    background: var(--gr-surface);
+    border: 1px solid var(--gr-line);
+    border-radius: var(--gr-radius-lg);
+  }
+
+  .card.wide {
+    grid-column: span 2;
+  }
+
+  .glow {
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    pointer-events: none;
+  }
+
+  .icon,
+  .text {
+    position: relative;
+  }
+
+  .icon {
+    display: block;
+    width: 32px;
+    height: 32px;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  h3 {
+    font: 600 20px/28px var(--gr-font);
+  }
+
+  p {
+    font: 400 15px/24px var(--gr-font);
+    color: var(--gr-text-2);
+  }
+</style>
