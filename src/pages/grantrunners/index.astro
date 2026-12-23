@@ -3,13 +3,15 @@
   Прототип сайта-визитки «Грантраннерс» для показа заказчику.
   Адрес: /grantrunners/. Только десктоп (макет 1440), адаптив позже.
   Закрыт от индексации: см. GrantrunnersLayout и public/robots.txt.
-  Источник: Figma «Grantrunners — Website», кадр «Desktop 1440 — Visual v2» (55:53).
+  Источник: Figma «Grantrunners — Website», кадр «Desktop 1440 — Visual v3» (248:304).
 */
 import GrantrunnersLayout from '../../layouts/GrantrunnersLayout.astro';
 import Header from '../../components/grantrunners/Header.astro';
 import Hero from '../../components/grantrunners/Hero.astro';
 import About from '../../components/grantrunners/About.astro';
-import Services from '../../components/grantrunners/Services.astro';
+import Formats from '../../components/grantrunners/Formats.astro';
+import Stages from '../../components/grantrunners/Stages.astro';
+import OtherServices from '../../components/grantrunners/OtherServices.astro';
 import RequestForm from '../../components/grantrunners/RequestForm.astro';
 import TelegramBanner from '../../components/grantrunners/TelegramBanner.astro';
 import ContactsFooter from '../../components/grantrunners/ContactsFooter.astro';
@@ -20,7 +22,9 @@ import ContactsFooter from '../../components/grantrunners/ContactsFooter.astro';
   <main>
     <Hero />
     <About />
-    <Services />
+    <Formats />
+    <Stages />
+    <OtherServices />
     <RequestForm />
     <TelegramBanner />
   </main>
