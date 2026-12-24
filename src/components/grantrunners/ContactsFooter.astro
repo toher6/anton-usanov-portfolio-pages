@@ -32,6 +32,7 @@ const contacts = [
                 <button type="button" class="copy" data-copy={c.value} aria-label="Скопировать адрес почты">
                   <img src={copyIcon.src} alt="" width="32" height="32" />
                 </button>
+                <span class="copied" role="status"></span>
               )}
             </span>
           </li>
@@ -57,17 +58,34 @@ const contacts = [
   // Копирование почты: адрес вымышленный, действие только в буфер обмена, никуда ничего не уходит
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy ?? '';
+      let ok = false;
       try {
-        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        await navigator.clipboard.writeText(text);
+        ok = true;
       } catch {
-        return;
+        // запасной путь, если Clipboard API недоступен (нет разрешения, не защищённый контекст)
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          ok = document.execCommand('copy');
+        } catch {
+          ok = false;
+        }
+        ta.remove();
       }
-      const label = btn.getAttribute('aria-label');
-      btn.setAttribute('aria-label', 'Адрес скопирован');
+      if (!ok) return;
+      // Вид после копирования в макете не нарисован: короткая подпись «Скопировано» на 1,5 с
+      const note = btn.parentElement?.querySelector<HTMLElement>('.copied');
+      if (note) note.textContent = 'Скопировано';
       btn.classList.add('done');
       window.setTimeout(() => {
         btn.classList.remove('done');
-        if (label) btn.setAttribute('aria-label', label);
+        if (note) note.textContent = '';
       }, 1500);
     });
   });
@@ -157,6 +175,13 @@ const contacts = [
 
   .copy.done {
     opacity: 0.4;
+  }
+
+  .copied {
+    font: 400 13px/20px var(--gr-font);
+    letter-spacing: 0;
+    color: var(--gr-text-2);
+    white-space: nowrap;
   }
 
   .copy img {
