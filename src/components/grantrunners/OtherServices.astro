@@ -1,7 +1,9 @@
 ---
 /*
-  5 Другие услуги (258:228): три карточки 520 px с картинкой у нижнего края и кнопкой на форму.
-  Картинка: слой 300 px, background X bottom / 178,6% auto, поверх градиент color/bg 1 → 0,25 (40%) → 0 (60%).
+  5 Дополнительные услуги (258:228): три карточки 520 px. Картинка сверху, текст и кнопка прижаты к низу карточки,
+  поверх картинки затемнение сверху вниз: прозрачно до 30%, 0,25 на 45%, color/bg на 100% (Figma 2026-12-24).
+  Размер и сдвиг картинки взяты из Figma и пересчитаны от ширины карточки (W = 421): w и left — доли W,
+  top — px. Исходник 2400×1018 (2,357:1).
 */
 import SectionLabel from './SectionLabel.astro';
 import Button from './Button.astro';
@@ -14,30 +16,38 @@ const cards = [
     title: 'ИИ-консультации',
     text: 'Пропишем использование нейросетей в договорах, разберём лицензии ИИ-сервисов и правила для заявок на гранты.',
     bg: bgAi,
-    x: '100%',
+    w: '350.4%',
+    left: '-168.3%',
+    top: '-106.4px',
   },
   {
     title: 'Юридическое сопровождение',
     text: 'Договоры со всеми участниками, товарные знаки, удостоверение национального фильма, претензии и суды.',
     bg: bgLegal,
-    x: '91%',
+    w: '310.5%',
+    left: '-124.2%',
+    top: '-195.2px',
   },
   {
     title: 'Креативное продюсирование',
     text: 'Соберём команду для выставок, образования, экспедиций и шоу, упакуем концепцию<br />и поддержим на переговорах.',
     bg: bgCreative,
-    x: '100%',
+    w: '178.6%',
+    left: '-78.6%',
+    top: '-19px',
   },
 ];
 ---
 
 <section class="other" id="other">
-  <SectionLabel>другие услуги</SectionLabel>
+  <SectionLabel>дополнительные услуги</SectionLabel>
   <ul class="cards">
     {
       cards.map((c) => (
         <li class="card">
-          <div class="pic" style={`--img:url(${c.bg.src});--x:${c.x}`} aria-hidden="true"></div>
+          <div class="pic" aria-hidden="true">
+            <img src={c.bg.src} alt="" style={`--w:${c.w};--left:${c.left};--top:${c.top}`} loading="lazy" />
+          </div>
           <div class="text">
             <h3>{c.title}</h3>
             <p set:html={c.text} />
@@ -49,7 +59,7 @@ const cards = [
       ))
     }
   </ul>
-  <p class="partner">Услуги оказывает партнёр 4/3 Agency</p>
+  <p class="partner">Юридические услуги оказывает партнёр 4/3 Agency</p>
 </section>
 
 <style>
@@ -73,6 +83,7 @@ const cards = [
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: flex-end;
     gap: 20px;
     height: 520px;
     padding: 32px;
@@ -82,21 +93,28 @@ const cards = [
     border-radius: var(--gr-radius-lg);
   }
 
+  /* Слой с картинкой на всю карточку (от края рамки); картинка сдвинута и увеличена, лишнее обрезается */
   .pic {
     position: absolute;
-    left: -1px;
-    bottom: -1px;
-    width: calc(100% + 2px);
-    height: 300px;
-    background: var(--img) var(--x) bottom / 178.6% auto no-repeat;
+    inset: -1px;
+    overflow: hidden;
     pointer-events: none;
+  }
+
+  .pic img {
+    position: absolute;
+    left: var(--left);
+    top: var(--top);
+    width: var(--w);
+    max-width: none;
+    height: auto;
   }
 
   .pic::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, #080b10 0%, rgba(8, 11, 16, 0.25) 40%, rgba(8, 11, 16, 0) 60%);
+    background: linear-gradient(180deg, rgba(8, 11, 16, 0) 30%, rgba(8, 11, 16, 0.25) 45%, #080b10 100%);
   }
 
   .text,

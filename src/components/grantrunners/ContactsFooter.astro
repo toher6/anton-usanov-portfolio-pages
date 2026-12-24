@@ -7,11 +7,13 @@
 */
 import Arrow from './Arrow.astro';
 import logo from '../../assets/grantrunners/logo-footer.svg';
+import copyIcon from '../../assets/grantrunners/copy-simple.svg';
 
+// Порядок строк как в макете 2026-12-24: канал, Telegram, почта (у почты кнопка «скопировать»)
 const contacts = [
-  { label: 'TELEGRAM', value: '@grantrunners' },
-  { label: 'ПОЧТА', value: 'hello@grantrunners.ru' },
   { label: 'КАНАЛ', value: 't.me/grantrunner', arrow: true },
+  { label: 'TELEGRAM', value: '@grantrunners', arrow: true },
+  { label: 'ПОЧТА', value: 'hello@grantrunners.ru', copy: true },
 ];
 ---
 
@@ -26,6 +28,12 @@ const contacts = [
             <span class="value">
               {c.value}
               {c.arrow && <Arrow size={22} />}
+              {c.copy && (
+                <button type="button" class="copy" data-copy={c.value} aria-label="Скопировать адрес почты">
+                  <img src={copyIcon.src} alt="" width="32" height="32" />
+                </button>
+                <span class="copied" role="status"></span>
+              )}
             </span>
           </li>
         ))
@@ -33,16 +41,55 @@ const contacts = [
     </ul>
   </div>
   <div class="footer">
-    <img class="logo" src={logo.src} alt="Грантраннерс" width="180" height="17" />
-    <div class="legal">
-      <p>Партнёр 4/3 Agency</p>
-      <!-- Заглушка: политика конфиденциальности не получена -->
-      <a href="#" class="link">Политика конфиденциальности</a>
+    <div class="bottom">
+      <img class="logo" src={logo.src} alt="Грантраннерс" width="180" height="17" />
+      <div class="legal">
+        <p>Партнёр 4/3 Agency</p>
+        <!-- Заглушка: политика конфиденциальности не получена -->
+        <a href="#" class="link">Политика конфиденциальности</a>
+      </div>
     </div>
+    <!-- Заглушка: вымышленные реквизиты -->
+    <p class="requisites">ИП Иванов Иван Иванович · ИНН 123456789012 · ОГРНИП 123456789012345</p>
   </div>
-  <!-- Заглушка: вымышленные реквизиты -->
-  <p class="requisites">ИП Иванов Иван Иванович · ИНН 123456789012 · ОГРНИП 123456789012345</p>
 </footer>
+
+<script>
+  // Копирование почты: адрес вымышленный, действие только в буфер обмена, никуда ничего не уходит
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy ?? '';
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        // запасной путь, если Clipboard API недоступен (нет разрешения, не защищённый контекст)
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          ok = document.execCommand('copy');
+        } catch {
+          ok = false;
+        }
+        ta.remove();
+      }
+      if (!ok) return;
+      // Вид после копирования в макете не нарисован: короткая подпись «Скопировано» на 1,5 с
+      const note = btn.parentElement?.querySelector<HTMLElement>('.copied');
+      if (note) note.textContent = 'Скопировано';
+      btn.classList.add('done');
+      window.setTimeout(() => {
+        btn.classList.remove('done');
+        if (note) note.textContent = '';
+      }, 1500);
+    });
+  });
+</script>
 
 <style>
   .tail {
@@ -96,12 +143,49 @@ const contacts = [
     letter-spacing: -0.28px;
   }
 
+  /* Подвал (275:346): граница сверху, 48 px, ряд «логотип — партнёр и политика», ниже реквизиты с зазором 16 */
   .footer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 48px;
+    border-top: 1px solid var(--gr-line);
+  }
+
+  .bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 48px;
-    border-top: 1px solid var(--gr-line);
+  }
+
+  .copy {
+    display: inline-flex;
+    flex: none;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+  }
+
+  .copy:hover {
+    opacity: 0.7;
+  }
+
+  .copy.done {
+    opacity: 0.4;
+  }
+
+  .copied {
+    font: 400 13px/20px var(--gr-font);
+    letter-spacing: 0;
+    color: var(--gr-text-2);
+    white-space: nowrap;
+  }
+
+  .copy img {
+    display: block;
   }
 
   .logo {

@@ -1,6 +1,6 @@
 ---
 /*
-  3 Форматы сотрудничества (248:518): заголовок H2 и бенто из пяти карточек.
+  3 Услуги (248:518): метка «услуги», заголовок H2, теги фондов и бенто из пяти карточек.
   Свечения карточек и иконки Phosphor Regular экспортированы из Figma как SVG (свечение уже содержит
   размытые эллипсы и затемнение сверху вниз). Не анимируются.
 */
@@ -15,6 +15,20 @@ import iconMap from '../../assets/grantrunners/bento/icon-map.svg';
 import iconStrategy from '../../assets/grantrunners/bento/icon-strategy.svg';
 import iconFileSearch from '../../assets/grantrunners/bento/icon-file-search.svg';
 import iconNotePencil from '../../assets/grantrunners/bento/icon-note-pencil.svg';
+
+// Теги фондов (275:280), порядок как в макете
+const funds = [
+  'Фонд кино',
+  'ПФКИ',
+  'ИРИ',
+  'Минкультуры',
+  'ФПГ',
+  'ФПРК',
+  'Кинопрайм',
+  'РГО',
+  'Фонд природы',
+  'Региональные рибейты',
+];
 
 const cards = [
   {
@@ -47,8 +61,11 @@ const cards = [
 ---
 
 <section class="formats" id="formats">
-  <SectionLabel>форматы сотрудничества</SectionLabel>
+  <SectionLabel>услуги</SectionLabel>
   <h2>Найдём подходящий конкурс, упакуем проект и подготовим заявку.</h2>
+  <ul class="tags" aria-label="Фонды и конкурсы">
+    {funds.map((f) => <li class="tag">{f}</li>)}
+  </ul>
   <ul class="bento">
     {
       cards.map((c) => (
@@ -78,6 +95,22 @@ const cards = [
     max-width: 808px;
     font: 400 44px/52px var(--gr-font-display);
     letter-spacing: -0.02em;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .tag {
+    padding: 8px 12px;
+    font: 400 15px/24px var(--gr-font);
+    color: var(--gr-text-2);
+    white-space: nowrap;
+    background: var(--gr-surface-2);
+    border-radius: var(--gr-radius-full, 999px);
   }
 
   /* Сетка 1312, зазор 24: ряд 1 — 867 + 421, ряд 2 — три по 421 */

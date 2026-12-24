@@ -1,5 +1,6 @@
 ---
-/* 8 Telegram-канал (70:108). Фон: services-bg/5-telegram-glass-plane, сдвинут вправо на 12%, слева подложка color/bg */
+/* 8 Telegram-канал (70:108). Фон: services-bg/5-telegram-glass-plane, сдвинут вправо на 12%.
+   Значок самолётика не затемняется (требование пользователя 2026-12-24): наложен только градиент у левого края, он скрывает шов картинки */
 import Button from './Button.astro';
 import telegramBg from '../../assets/grantrunners/telegram-bg.webp';
 ---
@@ -53,14 +54,11 @@ import telegramBg from '../../assets/grantrunners/telegram-bg.webp';
     max-width: none;
   }
 
-  /* Поверх: горизонтальный градиент (слева 0,8, к 50% 0,4, справа 0) и заливка 35% */
   .bg::after {
     content: '';
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(90deg, rgba(8, 11, 16, 0.8) 0%, rgba(8, 11, 16, 0.4) 50%, rgba(8, 11, 16, 0) 100%),
-      linear-gradient(rgba(8, 11, 16, 0.35), rgba(8, 11, 16, 0.35));
+    background: linear-gradient(90deg, #080b10 0%, #080b10 12%, rgba(8, 11, 16, 0) 32%);
   }
 
   .head {

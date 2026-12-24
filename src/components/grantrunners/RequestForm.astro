@@ -6,12 +6,14 @@
   Согласие на обработку персональных данных и политика не получены (handoff).
 */
 import Button from './Button.astro';
+import glow from '../../assets/grantrunners/glow-form.svg';
 ---
 
 <section class="request" id="request" data-request>
+  <img class="glow" src={glow.src} alt="" aria-hidden="true" width="808" height="639" />
   <div class="form-row" data-form-row>
     <div class="head">
-      <h2>Гранты — это не лотерея, это система.<br />Мы знаем, как в ней работать</h2>
+      <h2>Гранты — это не лотерея, это система, и мы знаем, как в ней работать</h2>
       <p class="sub">Оставьте заявку, мы свяжемся с вами и вместе разберём ваш проект.</p>
     </div>
     <form class="form" data-request-form novalidate>
@@ -212,15 +214,31 @@ import Button from './Button.astro';
 
 <style>
   .request {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     padding: 96px var(--gr-gutter);
     border-top: 1px solid var(--gr-line);
   }
 
-  /* Макет v3 (248:407): шапка формы 826 и карточка 898 по центру, между ними 64 */
+  /* Бирюзовое свечение за заголовком (267:1552): повёрнуто на 8,85°, центр в (320, 244) от угла блока */
+  .glow {
+    position: absolute;
+    z-index: -1;
+    left: -84px;
+    top: -76px;
+    width: 808.2px;
+    max-width: none;
+    height: 638.7px;
+    transform: rotate(8.85deg);
+    pointer-events: none;
+  }
+
+  /* Макет 2026-12-24 (248:407): две колонки 575 / 673, зазор 64, верхние края совпадают */
   .form-row {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 575fr) minmax(0, 673fr);
+    align-items: start;
     gap: 64px;
   }
 
@@ -230,7 +248,13 @@ import Button from './Button.astro';
     display: none;
   }
 
-  .head,
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Состояние «успех»: по центру блока */
   .done {
     display: flex;
     flex-direction: column;
@@ -265,8 +289,6 @@ import Button from './Button.astro';
     display: flex;
     flex-direction: column;
     gap: 32px;
-    width: 898px;
-    max-width: 100%;
     padding: 48px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--gr-line);

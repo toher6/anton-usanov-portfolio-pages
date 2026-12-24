@@ -1,9 +1,11 @@
 ---
 /*
-  4 Этапы работы (256:226): только метка и таймлайн из трёх этапов. Линия 2 px через центры точек
-  (градиент accent → accent-mid → accent-2 → прозрачный) и свечение под ней.
+  4 Этапы работы (256:226): метка, таймлайн из трёх этапов и кнопка под ним. Линия 2 px проходит через центры точек
+  на всю ширину экрана и выходит за оба края (accent до 1-й точки → accent-mid у 2-й → accent-2 от 3-й до края),
+  под ней свечение. Цвета привязаны к центрам точек и совпадают на любой ширине.
 */
 import SectionLabel from './SectionLabel.astro';
+import Button from './Button.astro';
 
 const stages = [
   {
@@ -42,15 +44,20 @@ const stages = [
       ))
     }
   </ol>
+  <div class="cta">
+    <Button variant="secondary" href="#request">Обсудить проект</Button>
+  </div>
 </section>
 
 <style>
   .stages {
+    --over: calc(var(--gr-gutter) + 64px); /* линия выходит за контейнер: до края экрана и ещё на 64 px */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 24px;
     padding: 96px var(--gr-gutter);
+    overflow-x: clip;
   }
 
   .timeline {
@@ -62,12 +69,16 @@ const stages = [
     padding-top: 32px;
   }
 
-  /* Линия и её свечение абсолютные и лежат в списке как служебные пункты */
+  /* Линия и её свечение: служебные пункты списка. Центры точек: 30 px от левого края колонки,
+     колонки по (T − 48) / 3 + 24, где T = ширина линии − 2 × --over; позиции считаются от ширины линии */
   .line,
   .line-glow {
+    --c1: calc(var(--over) + 30px);
+    --c2: calc(var(--over) + 30px + (100% - 2 * var(--over) + 24px) / 3);
+    --c3: calc(var(--over) + 30px + 2 * (100% - 2 * var(--over) + 24px) / 3);
     position: absolute;
-    left: 0;
-    width: 100%;
+    left: calc(-1 * var(--over));
+    right: calc(-1 * var(--over));
     list-style: none;
     pointer-events: none;
   }
@@ -78,10 +89,11 @@ const stages = [
     border-radius: 1px;
     background: linear-gradient(
       90deg,
-      var(--gr-accent) 0%,
-      var(--gr-accent-mid) 34%,
-      var(--gr-accent-2) 68%,
-      rgba(223, 44, 208, 0) 100%
+      var(--gr-accent) 0,
+      var(--gr-accent) var(--c1),
+      var(--gr-accent-mid) var(--c2),
+      var(--gr-accent-2) var(--c3),
+      var(--gr-accent-2) 100%
     );
   }
 
@@ -91,10 +103,11 @@ const stages = [
     border-radius: 8px;
     background: linear-gradient(
       90deg,
-      rgba(1, 227, 238, 0.55) 0%,
-      rgba(90, 107, 240, 0.55) 34%,
-      rgba(223, 44, 208, 0.55) 68%,
-      rgba(223, 44, 208, 0) 100%
+      rgba(1, 227, 238, 0.55) 0,
+      rgba(1, 227, 238, 0.55) var(--c1),
+      rgba(90, 107, 240, 0.55) var(--c2),
+      rgba(223, 44, 208, 0.55) var(--c3),
+      rgba(223, 44, 208, 0.55) 100%
     );
     filter: blur(20px);
   }
@@ -104,23 +117,24 @@ const stages = [
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 64px 32px 0 0;
+    min-height: 154px;
+    padding: 70px 32px 0 0;
   }
 
   .dot {
     position: absolute;
     left: 0;
-    top: 0;
+    top: -10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 60px;
+    height: 60px;
     background: var(--gr-bg);
-    border: 2px solid var(--c);
+    border: 3px solid var(--c);
     border-radius: 50%;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent);
-    font: 600 14px/20px var(--gr-font);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--c) 60%, transparent);
+    font: 600 21px/30px var(--gr-font);
   }
 
   h3 {
@@ -130,5 +144,18 @@ const stages = [
   p {
     font: 400 15px/24px var(--gr-font);
     color: var(--gr-text-2);
+  }
+
+  /* Кнопка под колонкой 2 (421 / 422 / 421): по центру, ширина колонки, 28 px сверху */
+  .cta {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding-top: 28px;
+  }
+
+  .cta :global(.btn) {
+    width: calc((100% - 48px) / 3);
+    justify-content: center;
   }
 </style>

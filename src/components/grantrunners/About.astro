@@ -1,9 +1,11 @@
 ---
 /* 2 Цифры / О нас (55:605). По макету блок будет анимирован позже */
 import SectionLabel from './SectionLabel.astro';
+import glow from '../../assets/grantrunners/glow-about.svg';
 ---
 
 <section class="about" id="about">
+  <img class="glow" src={glow.src} alt="" aria-hidden="true" width="1080" height="639" />
   <SectionLabel>О нас</SectionLabel>
   <!-- Текст по варианту copywriting (edits-2026-12-22.md, выбран пользователем 2026-12-23); в Figma лид пока старый -->
   <p class="lead">
@@ -73,12 +75,28 @@ import SectionLabel from './SectionLabel.astro';
 
 <style>
   .about {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip; /* свечение уходит под нижнюю границу блока, как в макете (скриншот 1013 px при высоте 897) */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 48px;
     padding: 96px var(--gr-gutter);
     border-top: 1px solid var(--gr-line);
+  }
+
+  /* Бирюзовое свечение (267:1532): эллипс с размытием, повёрнут на 8,85°; центр в (434, 685) от угла блока */
+  .glow {
+    position: absolute;
+    z-index: -1;
+    left: -106px;
+    top: 365px;
+    width: 1079.65px;
+    max-width: none;
+    height: 638.73px;
+    transform: rotate(8.85deg);
+    pointer-events: none;
   }
 
   .lead {

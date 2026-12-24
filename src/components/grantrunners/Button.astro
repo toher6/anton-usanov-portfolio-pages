@@ -42,13 +42,14 @@ const Tag = href ? 'a' : 'button';
 
   .secondary {
     background: transparent;
-    /* фиолетовая обводка 2 px внутри блока, как в Figma: ширина кнопки не растёт (решение пользователя 2026-12-20) */
-    box-shadow: inset 0 0 0 2px var(--gr-accent-2-35);
+    /* фиолетовая обводка 2 px внутри блока, как в Figma: ширина кнопки не растёт (решение пользователя 2026-12-20).
+       Состояния поменяны местами по просьбе пользователя 2026-12-24: в покое accent-2, при наведении accent-2-35 */
+    box-shadow: inset 0 0 0 2px var(--gr-accent-2);
     color: var(--gr-text);
   }
 
   .secondary:hover {
-    box-shadow: inset 0 0 0 2px var(--gr-accent-2);
+    box-shadow: inset 0 0 0 2px var(--gr-accent-2-35);
   }
 
   @media (prefers-reduced-motion: reduce) {
