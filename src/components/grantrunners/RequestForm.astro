@@ -62,13 +62,12 @@ import glow from '../../assets/grantrunners/glow-form.svg';
         <div class="group">
           <label class="field">
             <span class="label">ПРОЕКТ ИЛИ ВОПРОС</span>
-            <input
+            <textarea
               class="input"
-              type="text"
               name="message"
+              rows="1"
               placeholder="Кратко опишите ваш проект и запрос"
-              aria-describedby="err-message"
-            />
+              aria-describedby="err-message"></textarea>
           </label>
           <p class="error" id="err-message" data-error="message" hidden>Расскажите в паре слов о проекте или вопросе</p>
         </div>
@@ -126,7 +125,7 @@ import glow from '../../assets/grantrunners/glow-form.svg';
     if (!form) return false;
     const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
     const name = v('name');
-    const tg = v('telegram');
+    const tg = v('telegram') === '@' ? '' : v('telegram'); // одна «@» — это пустое поле
     const mail = v('email');
     const msg = v('message');
     const consent = (form.elements.namedItem('consent') as HTMLInputElement).checked;
@@ -198,6 +197,39 @@ import glow from '../../assets/grantrunners/glow-form.svg';
     if (row) row.hidden = false;
     form?.querySelector<HTMLElement>('input')?.focus();
   });
+
+  // Telegram: «@» подставляется сама; вставленную ссылку t.me/ник превращаем в ник
+  const telegram = form?.elements.namedItem('telegram') as HTMLInputElement | null;
+  telegram?.addEventListener('input', () => {
+    const raw = telegram.value;
+    const nick = raw
+      .trim()
+      .replace(/^[@＠]+/, '')
+      .replace(/^(https?:\/\/)?t\.me\//i, '');
+    // набранную вручную «@» без ника не убираем
+    const next = nick ? `@${nick}` : /^\s*[@＠]/.test(raw) ? '@' : '';
+    if (next === raw) return;
+    const caret = (telegram.selectionStart ?? raw.length) + next.length - raw.length;
+    const pos = Math.min(Math.max(caret, next ? 1 : 0), next.length);
+    telegram.value = next;
+    telegram.setSelectionRange(pos, pos);
+  });
+
+  // Поле проекта растёт по высоте вместе с текстом (и переносом подсказки на узком экране)
+  const message = form?.elements.namedItem('message') as HTMLTextAreaElement | null;
+  function fitMessage() {
+    if (!message) return;
+    message.style.height = 'auto';
+    message.style.height = `${message.scrollHeight + 1}px`; // + нижняя линия 1 px
+  }
+  message?.addEventListener('input', fitMessage);
+  form?.addEventListener('reset', () => window.setTimeout(fitMessage));
+  if (message) new ResizeObserver(([entry]) => {
+    const width = Math.round(entry.contentRect.width);
+    if (message.dataset.width === String(width)) return;
+    message.dataset.width = String(width);
+    fitMessage();
+  }).observe(message);
 
   // Сброс ошибки поля при вводе
   form?.addEventListener('input', (e) => {
@@ -322,7 +354,7 @@ import glow from '../../assets/grantrunners/glow-form.svg';
     display: flex;
     flex-direction: column;
     gap: 12px;
-    height: 80px;
+    min-height: 80px;
   }
 
   .label {
@@ -341,6 +373,14 @@ import glow from '../../assets/grantrunners/glow-form.svg';
     color: var(--gr-text);
     font: 400 15px/24px var(--gr-font);
     transition: border-color 0.2s ease;
+  }
+
+  /* Одна строка 48 px, как у остальных полей; дальше высоту задаёт скрипт */
+  textarea.input {
+    display: block;
+    padding-bottom: 15px;
+    overflow: hidden;
+    resize: none;
   }
 
   .input::placeholder {
