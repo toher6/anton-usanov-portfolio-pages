@@ -4,6 +4,8 @@ interface Props {
   variant?: 'primary' | 'secondary';
   href?: string;
   type?: 'button' | 'submit';
+  target?: '_blank';
+  rel?: string;
 }
 
 const { variant = 'primary', href, type = 'button', ...rest } = Astro.props;
