@@ -1,18 +1,19 @@
 ---
 /*
   9 Контакты и подвал (70:131).
-  Контакты и реквизиты — вымышленные заглушки из макета, это публичный
-  репозиторий; реальные данные от заказчика не получены. Не делаем mailto/t.me
-  ссылок, чтобы никого не отправлять по ненастоящим адресам.
+  Telegram: настоящие канал и рабочий аккаунт заказчика, ссылки вшиты по просьбе
+  пользователя 2026-12-28. Почта и реквизиты — вымышленные заглушки из макета (это
+  публичный репозиторий), поэтому mailto не делаем.
 */
 import Arrow from './Arrow.astro';
 import logo from '../../assets/grantrunners/logo-footer.svg';
 import copyIcon from '../../assets/grantrunners/copy-simple.svg';
+import checkIcon from '../../assets/grantrunners/check.svg';
 
 // Порядок строк как в макете 2026-12-24: канал, Telegram, почта (у почты кнопка «скопировать»)
 const contacts = [
-  { label: 'КАНАЛ', value: 't.me/grantrunner', arrow: true },
-  { label: 'TELEGRAM', value: '@grantrunners', arrow: true },
+  { label: 'КАНАЛ', value: '@grantrunner', href: 'https://t.me/grantrunner' },
+  { label: 'TELEGRAM', value: '@grantrunners', href: 'https://t.me/grantrunners' },
   { label: 'ПОЧТА', value: 'hello@grantrunners.ru', copy: true },
 ];
 ---
@@ -25,16 +26,23 @@ const contacts = [
         contacts.map((c) => (
           <li class="row">
             <span class="mono">{c.label}</span>
-            <span class="value">
-              {c.value}
-              {c.arrow && <Arrow size={22} />}
-              {c.copy && (
-                <button type="button" class="copy" data-copy={c.value} aria-label="Скопировать адрес почты">
-                  <img src={copyIcon.src} alt="" width="32" height="32" />
-                </button>
-                <span class="copied" role="status"></span>
-              )}
-            </span>
+            {c.href ? (
+              <a class="value link-value" href={c.href} target="_blank" rel="noopener noreferrer">
+                {c.value}
+                <Arrow size={22} />
+              </a>
+            ) : (
+              <span class="value">
+                {c.value}
+                {c.copy && (
+                  <button type="button" class="copy" data-copy={c.value} aria-label="Скопировать адрес почты">
+                    <img class="icon-copy" src={copyIcon.src} alt="" width="32" height="32" />
+                    <img class="icon-done" src={checkIcon.src} alt="" width="32" height="32" />
+                  </button>
+                )}
+                {c.copy && <span class="sr-only" role="status" />}
+              </span>
+            )}
           </li>
         ))
       }
@@ -79,8 +87,9 @@ const contacts = [
         ta.remove();
       }
       if (!ok) return;
-      // Вид после копирования в макете не нарисован: короткая подпись «Скопировано» на 1,5 с
-      const note = btn.parentElement?.querySelector<HTMLElement>('.copied');
+      // После копирования значок на 1,5 с меняется на галочку (решение пользователя 2026-12-28);
+      // текст «Скопировано» остаётся только для скринридеров
+      const note = btn.parentElement?.querySelector<HTMLElement>('[role="status"]');
       if (note) note.textContent = 'Скопировано';
       btn.classList.add('done');
       window.setTimeout(() => {
@@ -173,18 +182,33 @@ const contacts = [
     opacity: 0.7;
   }
 
-  .copy.done {
-    opacity: 0.4;
-  }
-
-  .copied {
-    font: 400 13px/20px var(--gr-font);
-    letter-spacing: 0;
-    color: var(--gr-text-2);
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
     white-space: nowrap;
   }
 
+  .link-value {
+    transition: color 0.2s ease;
+  }
+
+  .link-value:hover {
+    color: var(--gr-accent);
+  }
+
   .copy img {
+    display: block;
+  }
+
+  .copy img.icon-done,
+  .copy.done img.icon-copy {
+    display: none;
+  }
+
+  .copy.done img.icon-done {
     display: block;
   }
 
