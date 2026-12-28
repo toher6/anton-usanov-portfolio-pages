@@ -8,7 +8,6 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:grantrunners": "astro build && node scripts/build-grantrunners-site.mjs",
     "preview": "astro preview",
     "typograph:i18n": "node scripts/typograph-i18n.mjs",
     "astro": "astro"

@@ -1,7 +1,5 @@
 # build output
 dist/
-dist-grantrunners/
-dist-grantrunners.zip
 # generated types
 .astro/
 

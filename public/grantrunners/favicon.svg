@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#080b10"/>
-  <!-- буква «Г» из словесного знака в шапке -->
-  <path transform="translate(7 7.6) scale(1.2)" d="M0 0H14.94V3.36H3.9V14H0V0Z" fill="#01e3ee"/>
-</svg>
